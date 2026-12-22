@@ -1,0 +1,39 @@
+{
+ "id": "/number-hunt/",
+ "name": "صيد الأرقام",
+ "short_name": "صيد الأرقام",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/number-hunt/",
+ "scope": "/number-hunt/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f8f5ee",
+ "theme_color": "#f8f5ee",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

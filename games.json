@@ -3,5 +3,10 @@
   "name": "كتل لينة",
   "path": "soft-blobs-2/",
   "icon": "soft-blobs-2/icon-512.png"
+ },
+ {
+  "name": "صيد الأرقام",
+  "path": "number-hunt/",
+  "icon": "number-hunt/icon-512.png"
  }
 ]
