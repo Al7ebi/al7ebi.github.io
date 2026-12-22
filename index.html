@@ -22,7 +22,9 @@ img{display:block;width:100%;aspect-ratio:1;border-radius:24px;margin-bottom:10p
 <body>
 <main><h1>ألعاب</h1><div id="g"></div></main>
 <script>
-fetch('games.json').then(r=>r.json()).then(l=>{for(const x of l){const a=document.createElement('a'),i=new Image;a.href=x.path;i.src=x.icon;i.alt='';a.append(i,x.name);document.getElementById('g').append(a)}});
+// no-cache: always ask the server for the latest list
+const load=()=>fetch('games.json',{cache:'no-cache'}).then(r=>r.json()).then(l=>{document.getElementById('g').textContent='';for(const x of l){const a=document.createElement('a'),i=new Image;a.href=x.path;i.src=x.icon;i.alt='';a.append(i,x.name);document.getElementById('g').append(a)}});
+load();addEventListener('pageshow',e=>{if(e.persisted)load()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
