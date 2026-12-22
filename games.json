@@ -8,5 +8,10 @@
   "name": "صيد الأرقام",
   "path": "number-hunt/",
   "icon": "number-hunt/icon-512.png"
+ },
+ {
+  "name": "ومضة",
+  "path": "wamda/",
+  "icon": "wamda/icon-512.png"
  }
 ]

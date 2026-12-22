@@ -1,0 +1,39 @@
+{
+ "id": "/wamda/",
+ "name": "ومضة",
+ "short_name": "ومضة",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/wamda/",
+ "scope": "/wamda/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#062a33",
+ "theme_color": "#062a33",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
