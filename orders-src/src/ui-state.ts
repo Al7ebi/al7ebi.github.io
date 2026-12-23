@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 export type Tab = 'home' | 'past' | 'family'
-export interface UI { tab: Tab; adding: boolean; sheet: null | 'name' | 'rotate' | 'join'; toast: { text: string; undo?: () => void; n: number } | null }
+export interface UI { tab: Tab; adding: boolean; sheet: null | 'name' | 'rotate' | 'join' | 'tone'; toast: { text: string; undo?: () => void; n: number } | null }
 let s: UI = { tab: 'home', adding: false, sheet: null, toast: null }
 const subs = new Set<() => void>()
 export const setUI = (p: Partial<UI>) => { s = { ...s, ...(p.sheet || p.adding ? { toast: null } : {}), ...p }; subs.forEach(f => f()) }

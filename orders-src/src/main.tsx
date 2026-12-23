@@ -20,7 +20,7 @@ function App() {
   const toastBox = <div aria-live="polite" className={`pointer-events-none fixed inset-x-0 z-[60] flex justify-center px-4 ${u.sheet || u.adding ? 'top-20' : 'bottom-[calc(9rem+env(safe-area-inset-bottom))]'}`}>{u.toast && <div key={u.toast.n} className="up pointer-events-auto flex min-h-12 items-center gap-2 rounded-xl bg-[#1d2b24] px-4 text-white shadow-lg">{u.toast.text}{u.toast.undo && <button type="button" className="min-h-11 px-2 font-bold text-[#f3b583]" onClick={() => { u.toast!.undo!(); setUI({ toast: null }) }}>تراجع</button>}</div>}</div>
   if (!session()) return <><Gate code={invited()} />{toastBox}</>
   return <>
-    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))]">
+    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-[calc(10rem+env(safe-area-inset-bottom))]">
       {u.tab === 'home' && <><Home />{!m.notify && <button type="button" onClick={() => enableNotify(me().id)} className="mt-6 flex min-h-14 w-full items-center gap-3 rounded-2xl bg-peach px-4 py-2 text-start font-medium text-rust"><BellRing size={22} className="shrink-0" />فعّل الإشعارات ليصلك صوت عند أي طلب جديد</button>}</>}
       {u.tab === 'past' && <Past />}{u.tab === 'family' && <Family />}
     </main>

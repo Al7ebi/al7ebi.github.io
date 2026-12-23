@@ -17,13 +17,12 @@ export function Home() {
   const [going, setGoing] = useState(''); useAll('member')
   const tap = (i: Item) => { if (going) return; setGoing(i.id); setTimeout(() => { take(i); setGoing('') }, 230) }
   const add = () => setUI({ adding: true })
-  return <div className={got.length ? 'pb-24' : ''}>
+  return <div>
     <header className="-mx-4 rounded-b-[2rem] bg-deep px-5 pb-6 pt-[max(1rem,env(safe-area-inset-top))] text-white">
       <div className="mb-4 flex items-center justify-between"><p className="text-[15px] opacity-85">{new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' })}</p><SyncDot /></div>
-      <div className="flex items-center gap-4"><div className="flex-1"><h1 className="text-3xl">طلبات البيت</h1><p className="mt-1 text-lg opacity-90">{left.length ? `باقي ${count(left.length)}` : got.length ? 'أخذت كل الطلبات' : 'لا توجد طلبات'}</p></div>
-        {its.length > 0 && <button type="button" onClick={add} aria-label="إضافة طلبات" className="flex size-16 items-center justify-center rounded-full bg-orange text-white shadow-lg active:scale-95"><Plus size={34} strokeWidth={2.6} /></button>}</div>
+      <div className="flex items-center gap-4"><div className="flex-1"><h1 className="text-3xl">طلبات البيت</h1><p className="mt-1 text-lg opacity-90">{left.length ? `باقي ${count(left.length)}` : got.length ? 'أخذت كل الطلبات' : 'لا توجد طلبات'}</p></div></div>
     </header>
-    {!its.length && <button type="button" onClick={add} className="mx-auto mt-20 flex flex-col items-center gap-5 active:scale-95"><span className="flex size-36 items-center justify-center rounded-full bg-orange text-white shadow-xl"><Plus size={76} strokeWidth={2.4} /></span><span className="text-2xl font-bold">أضف الطلبات</span></button>}
+    {!its.length && <div className="px-6 py-20 text-center"><p className="text-xl font-bold">لا ينقص البيت شيء</p><p className="mt-1 text-mute">اضغط + في الزاوية لإضافة الطلبات.</p></div>}
     {left.length > 0 && <><p className="mb-2 mt-5 px-1 text-[15px] text-mute">اضغط + على الطلب الذي أخذته</p>
       <Card className="divide-y divide-line">{left.map(i => <div key={i.id} className={`flex min-h-18 items-center transition-all duration-200 ${going === i.id ? '-translate-x-8 opacity-0' : ''}`}>
         <button type="button" onClick={() => tap(i)} aria-label={`أخذت ${i.name}`} className="flex min-h-18 min-w-0 flex-1 items-center gap-3 ps-3 text-start">
@@ -32,8 +31,11 @@ export function Home() {
           <span className="shrink-0 text-[15px] font-medium">{amount(i)}</span></button>
         <IconBtn label={`حذف ${i.name}`} className="text-mute" onClick={() => drop(i)}><X size={18} /></IconBtn></div>)}</Card></>}
     {got.length > 0 && <><h2 className="mb-2 mt-6 px-1 text-[15px] text-mute">أخذتها ({got.length})</h2>
-      <Card className="divide-y divide-line">{got.map(i => <div key={i.id} className="flex min-h-13 items-center gap-3 pe-1 ps-4 text-mute"><Check size={18} className="text-leaf" /><span className="flex-1 line-through decoration-1">{i.name}</span><IconBtn label={`إرجاع ${i.name}`} onClick={() => untake(i)}><RotateCcw size={18} /></IconBtn></div>)}</Card>
-      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 mx-auto max-w-xl px-4 pb-3"><Btn className="w-full !min-h-14 text-lg shadow-lg" onClick={() => { finish(); toast('حُفظت في الطلبات السابقة') }}><Check />انتهيت، احفظ ({got.length})</Btn></div></>}
+      <Card className="divide-y divide-line">{got.map(i => <div key={i.id} className="flex min-h-13 items-center gap-3 pe-1 ps-4 text-mute"><Check size={18} className="text-leaf" /><span className="flex-1 line-through decoration-1">{i.name}</span><IconBtn label={`إرجاع ${i.name}`} onClick={() => untake(i)}><RotateCcw size={18} /></IconBtn></div>)}</Card></>}
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-xl items-center justify-end gap-3 px-4 pb-4">
+      {got.length > 0 && <Btn className="pointer-events-auto !min-h-14 flex-1 !rounded-2xl text-lg shadow-lg" onClick={() => { finish(); toast('حُفظت في الطلبات السابقة') }}><Check />انتهيت، احفظ ({got.length})</Btn>}
+      <button type="button" onClick={add} aria-label="إضافة طلبات" className="pointer-events-auto flex size-14 shrink-0 items-center justify-center rounded-2xl bg-orange text-white shadow-[0_6px_18px_rgb(217_120_45/.4)] active:scale-95"><Plus size={28} strokeWidth={2.6} /></button>
+    </div>
   </div>
 }
 /** شاشة الإضافة: اكتب ما تريد، ثم حفظ واحد للكل. */

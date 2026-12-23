@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { toast } from './ui-state'
-import { setMeta } from './data/store'
+import { meta, setMeta } from './data/store'
 import { subscribePush, unsubscribePush } from './data/sync'
 
 /** داخل صفحة معاينة مضمّنة: التنزيل والمايك والإشعارات محجوبة من المتصفح. */
@@ -39,9 +39,35 @@ export async function disableNotify() { await unsubscribePush().catch(() => {});
 let audio: AudioContext | undefined
 /** المتصفح لا يسمح بالصوت إلا بعد أول لمسة. */
 export const unlockAudio = () => addEventListener('pointerdown', () => { try { audio ??= new AudioContext(); audio.resume() } catch { } })
-export function chime() {
-  if (!audio || audio.state !== 'running') return
-  for (const [f, at] of [[784, 0], [1175, .14]]) { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.25, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .5) }
+type Note = [freq: number, at: number, len: number]
+export const TONES: Record<string, { t: string; w: OscillatorType; n: Note[] }> = {
+  chime: { t: 'رنّة هادئة', w: 'sine', n: [[784, 0, .5], [1175, .14, .6]] },
+  bell: { t: 'جرس', w: 'sine', n: [[1047, 0, 1.4], [2094, 0, .9], [3140, 0, .5]] },
+  drop: { t: 'قطرة', w: 'sine', n: [[1400, 0, .12], [900, .09, .18]] },
+  marimba: { t: 'ماريمبا', w: 'triangle', n: [[523, 0, .3], [659, .13, .3], [784, .26, .3], [1047, .39, .5]] },
+  door: { t: 'جرس باب', w: 'triangle', n: [[659, 0, .8], [523, .4, 1.1]] },
+  alert: { t: 'تنبيه قوي', w: 'square', n: [[880, 0, .14], [880, .2, .14], [1175, .4, .3]] },
+}
+/** النغمة المختارة لهذا الجوال: إحدى الجاهزة، أو file لملف من الجهاز، أو off. */
+export const toneNow = () => (meta.tone as string) || 'chime'
+let source: AudioBufferSourceNode | undefined
+export async function chime(tone = toneNow()) {
+  if (tone === 'off') return
+  try { audio ??= new AudioContext(); if (audio.state !== 'running') await Promise.race([audio.resume(), new Promise(r => setTimeout(r, 400))]) } catch { return }
+  if (audio.state !== 'running') return
+  source?.stop(); source = undefined
+  if (tone === 'file' && meta.toneFile) {
+    const b = await audio.decodeAudioData((meta.toneFile.data as ArrayBuffer).slice(0)), g = audio.createGain(), t = audio.currentTime, len = Math.min(b.duration, 6)
+    source = audio.createBufferSource(); source.buffer = b; g.gain.setValueAtTime(1, t + Math.max(0, len - .4)); g.gain.linearRampToValueAtTime(0, t + len)
+    source.connect(g).connect(audio.destination); source.start(t); source.stop(t + len); return
+  }
+  const { w, n } = TONES[tone] || TONES.chime
+  for (const [f, at, len] of n) { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at; o.type = w; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(w === 'square' ? .12 : .28, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len) }
+}
+export async function pickTone(f: File) {
+  if (f.size > 8e6) return toast('الملف كبير، اختر مقطعاً أقصر')
+  try { audio ??= new AudioContext(); const data = await f.arrayBuffer(); await audio.decodeAudioData(data.slice(0)); setMeta('toneFile', { name: f.name.replace(/\.[^.]+$/, ''), data }); setMeta('tone', 'file'); chime('file') }
+  catch { toast('تعذّر تشغيل هذا الملف، جرّب MP3') }
 }
 /** والتطبيق أمامك: تنبيه داخلي بصوت. أما وهو مغلق فالخادم يرسل إشعار الجوال. */
 export function notify(text: string) { if (!document.hidden) { toast(text); chime() } }

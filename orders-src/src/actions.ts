@@ -27,6 +27,8 @@ export function take(i: Item) {
 export const untake = (i: Item) => put('item', i.id, { got: false })
 export function drop(i: Item) { remove('item', i.id); toast(`حُذف ${i.name}`, () => remove('item', i.id, false)) }
 
+/** عنوان تلقائي حسب وقت الحفظ، ويمكن تغييره. */
+export const titleOf = (t: Trip) => { if (t.title) return t.title; const h = new Date(t.at).getHours(); return 'طلبات ' + (h < 4 ? 'الليل' : h < 12 ? 'الصباح' : h < 15 ? 'الظهر' : h < 18 ? 'العصر' : h < 21 ? 'المغرب' : 'الليل') }
 /** ينقل ما أُخذ إلى الطلبات السابقة، ويبقى في القائمة ما لم يؤخذ. */
 export function finish() {
   const got = all<Item>('item').filter(i => i.got); if (!got.length) return

@@ -1,5 +1,5 @@
 // يعمل بدون نت. يلمس ذاكرته فقط (orders-) لأن الموقع نفسه يستضيف تطبيقات أخرى.
-const C = 'orders-23960d62', FILES = ["./","manifest.webmanifest","icon-192.png","config.js","assets/dist-CxbayDaX.js","assets/index-BDYCWM5B.css","assets/index-CqWtjjBP.js","assets/tajawal-arabic-400-normal-CyCXRvzh.woff2","assets/tajawal-arabic-500-normal-BZ8ojJNu.woff2","assets/tajawal-arabic-700-normal-D2-eand5.woff2","assets/tajawal-latin-400-normal-BVNSOH3d.woff2","assets/tajawal-latin-500-normal-CoYeBiSI.woff2","assets/tajawal-latin-700-normal-BypgxfGb.woff2"];
+const C = 'orders-ef4538ab', FILES = ["./","manifest.webmanifest","icon-192.png","config.js","assets/dist-CxbayDaX.js","assets/index-CNe99SEp.js","assets/index-CpJdnPmV.css","assets/tajawal-arabic-400-normal-CyCXRvzh.woff2","assets/tajawal-arabic-500-normal-BZ8ojJNu.woff2","assets/tajawal-arabic-700-normal-D2-eand5.woff2","assets/tajawal-latin-400-normal-BVNSOH3d.woff2","assets/tajawal-latin-500-normal-CoYeBiSI.woff2","assets/tajawal-latin-700-normal-BypgxfGb.woff2"];
 const fill = async () => { const c = await caches.open(C); await Promise.all(FILES.map(async f => { if (!(await c.match(f))) await c.add(new Request(f, { cache: 'reload' })) })) };
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(fill()) });
 self.addEventListener('activate', e => e.waitUntil((async () => {
