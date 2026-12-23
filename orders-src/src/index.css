@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@fontsource/tajawal/arabic-400.css";
+@import "@fontsource/tajawal/arabic-500.css";
+@import "@fontsource/tajawal/arabic-700.css";
+@import "@fontsource/tajawal/latin-400.css";
+@import "@fontsource/tajawal/latin-500.css";
+@import "@fontsource/tajawal/latin-700.css";
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#faf7f0, #111814); --card: light-dark(#ffffff, #1a231e); --ink: light-dark(#1d2b24, #e8ede6);
+  --mute: light-dark(#5f6e65, #9fada4); --line: light-dark(#e8e2d5, #2b3730);
+  --green: light-dark(#2f7a57, #358760); --leaf: light-dark(#27694a, #83cda7); --deep: light-dark(#1f5a40, #183f2f); --soft: light-dark(#e3efe7, #1f3329);
+  --orange: light-dark(#d9782d, #e8924a); --rust: light-dark(#a24e0d, #f0ab71); --peach: light-dark(#fcebd9, #3a2918); --red: light-dark(#b03f2a, #ee8d78);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+@theme inline {
+  --font-sans: Tajawal, "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --color-bg: var(--bg); --color-card: var(--card); --color-ink: var(--ink); --color-mute: var(--mute); --color-line: var(--line);
+  --color-green: var(--green); --color-leaf: var(--leaf); --color-deep: var(--deep); --color-soft: var(--soft);
+  --color-orange: var(--orange); --color-rust: var(--rust); --color-peach: var(--peach); --color-red: var(--red);
+}
+@layer base {
+  html { background: var(--bg); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none }
+  body { color: var(--ink); font-size: 16px; line-height: 1.5; overflow-x: clip }
+  button { cursor: pointer; touch-action: manipulation; user-select: none }
+  button:disabled { opacity: .5; cursor: default }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px }
+  input, select, textarea { font-size: 16px }
+  h1, h2, h3 { font-weight: 700; line-height: 1.25 }
+}
+@keyframes up { from { transform: translateY(24px); opacity: 0 } }
+.up { animation: up .2s ease-out }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
