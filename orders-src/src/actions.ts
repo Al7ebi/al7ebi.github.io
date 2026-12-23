@@ -10,7 +10,11 @@ const act = (text: string) => put('act', uid(), { text, by: me().id, at: Date.no
 export const saveMe = (name: string) => { setMeta('me', { ...me(), name }); put('member', me().id, { name, color: me().color }) }
 
 /** حفظ دفعة طلبات: إشعار واحد للعائلة مهما كان عددها. */
-export function saveOrders(lines: Line[]) {
+export function saveOrders(raw: Line[]) {
+  // المكرر داخل الدفعة نفسها يصبح طلباً واحداً
+  const uniq = new Map<string, Line>()
+  for (const l of raw) { const k = keyOf(l.name) + (l.unit || ''), o = uniq.get(k); uniq.set(k, o ? { ...o, qty: o.qty || l.qty ? (o.qty || 1) + (l.qty || 1) : 0, note: o.note || l.note } : l) }
+  const lines = [...uniq.values()]
   const now = Date.now(), have = new Map(all<Item>('item').filter(i => !i.got).map(i => [keyOf(i.name) + (i.unit || ''), i]))
   lines.forEach((l, n) => {
     const old = have.get(keyOf(l.name) + (l.unit || ''))
