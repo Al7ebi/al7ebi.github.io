@@ -11,7 +11,7 @@ const preview = process.env.PREVIEW === '1'
 const precache = (): Plugin => ({
   name: 'precache', apply: 'build',
   closeBundle() {
-    const files = ['./', 'manifest.webmanifest', 'icon-192.png', 'config.js', ...readdirSync('dist/assets').filter(f => !f.endsWith('.woff')).map(f => 'assets/' + f)]
+    const files = ['./', 'manifest.webmanifest', 'basket-192.png', 'badge-96.png', 'config.js', ...readdirSync('dist/assets').filter(f => !f.endsWith('.woff')).map(f => 'assets/' + f)]
     const v = createHash('sha1').update(files.join() + readFileSync('dist/index.html')).digest('hex').slice(0, 8)
     const sw = readFileSync('dist/sw.js', 'utf8').replace('__FILES__', JSON.stringify(files)).replace('__V__', v)
     writeFileSync('dist/sw.js', sw)
