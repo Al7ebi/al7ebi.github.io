@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Check, ChevronLeft, Cloud, CloudOff, Copy, FolderOpen, LogOut, Pencil, ShoppingBasket, UserPlus, Volume2 } from 'lucide-react'
+import { BellRing, Check, ChevronLeft, Cloud, CloudOff, Copy, FolderOpen, LogOut, Pencil, ShoppingBasket, UserPlus, Volume2 } from 'lucide-react'
 import { meta, pendingCount, remove, setMeta, useAll, useMeta } from '../data/store'
 import { joinHome, leaveHome, rotate, session, subscribePush, syncNow } from '../data/sync'
 import type { Member } from '../domain/types'
 import { me, saveMe } from '../actions'
 import { setUI, toast } from '../ui-state'
-import { chime, copy, disableNotify, enableNotify, IOS, pickTone, PWA, toneNow, TONES } from '../device'
+import { chime, copy, disableNotify, enableNotify, IOS, pickTone, PWA, tryNotify, toneNow, TONES } from '../device'
 import { Btn, Card, Head, input, Label, SheetBox } from './kit'
 
 export const fmt = (c: string) => c.replace(/(.{4})(?=.)/g, '$1-')
@@ -20,7 +20,8 @@ export function Family() {
   const twice = (k: string, f: () => void) => { if (sure !== k) return setSure(k); setSure(''); f() }
   return <div className="pt-[max(1rem,env(safe-area-inset-top))]"><h1 className="mb-3 text-2xl">العائلة</h1>
     <button type="button" role="switch" aria-checked={!!m.notify} onClick={() => m.notify ? disableNotify() : enableNotify(me().id)} className="mb-4 flex min-h-18 w-full items-center gap-3 rounded-2xl border border-line bg-card px-4 text-start"><span className="flex-1"><b className="block font-medium">إشعار بصوت عند أي طلب جديد</b><span className="text-[13px] text-mute">يصل حتى والتطبيق مغلق</span></span><span className={`flex h-8 w-14 shrink-0 rounded-full p-1 ${m.notify ? 'justify-end bg-green' : 'justify-start bg-mute/50'}`}><span className="size-6 rounded-full bg-white" /></span></button>
-    <Card className="mb-4"><button type="button" onClick={() => setUI({ sheet: 'tone' })} className="flex min-h-16 w-full items-center gap-3 px-4 text-start"><Volume2 size={21} className="text-leaf" /><span className="flex-1 font-medium">صوت التنبيه</span><span className="max-w-40 truncate text-[15px] text-mute">{toneName()}</span><ChevronLeft size={19} className="text-mute" /></button></Card>
+    <Card className="mb-4 divide-y divide-line">{m.notify && <button type="button" onClick={() => tryNotify(me().id)} className="flex min-h-14 w-full items-center gap-3 px-4 text-start"><BellRing size={21} className="text-leaf" /><span className="flex-1 font-medium">جرّب الإشعار الآن</span><ChevronLeft size={19} className="text-mute" /></button>}
+      <button type="button" onClick={() => setUI({ sheet: 'tone' })} className="flex min-h-16 w-full items-center gap-3 px-4 text-start"><Volume2 size={21} className="text-leaf" /><span className="flex-1 font-medium">صوت التنبيه</span><span className="max-w-40 truncate text-[15px] text-mute">{toneName()}</span><ChevronLeft size={19} className="text-mute" /></button></Card>
     {code && <Card className="p-4"><b>أضف فرداً من العائلة</b><p dir="ltr" className="my-3 select-all text-center text-2xl font-bold tracking-wider">{fmt(code)}</p>
       <div className="flex gap-2"><a className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-green font-medium text-white" target="_blank" rel="noopener" href={'https://wa.me/?text=' + encodeURIComponent(`ادخل على طلبات بيتنا:\n${link(code)}\n\nالرمز: ${fmt(code)}`)}><UserPlus size={19} />أرسل بالواتساب</a><Btn kind="line" onClick={() => copy(link(code), 'نُسخ الرابط')}><Copy size={18} />الرابط</Btn></div>
       <button type="button" onClick={() => setUI({ sheet: 'rotate' })} className="mt-2 min-h-11 text-[15px] text-mute underline">غيّر الرمز</button></Card>}

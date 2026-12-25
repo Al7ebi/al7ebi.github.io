@@ -24,11 +24,10 @@ self.addEventListener('fetch', e => {
 // إشعار من الخادم: يصل والتطبيق مغلق، بصوت إشعارات الجوال.
 self.addEventListener('push', e => e.waitUntil((async () => {
   let d = {}; try { d = e.data.json() } catch { }
-  const wins = await clients.matchAll({ type: 'window' }), open = wins.some(w => w.visibilityState === 'visible');
+  const wins = await clients.matchAll({ type: 'window' });
   wins.forEach(w => w.postMessage('sync'));
-  if (open && !/iPhone|iPad|Macintosh/.test(navigator.userAgent)) return; // التطبيق أمامه وسينبهه بنفسه؛ آيفون يشترط إظهار الإشعار دائماً
   const tag = d.tag || 'orders', old = tag.startsWith('act-') ? await self.registration.getNotifications({ tag }) : [];
   const lines = [...(old[0] ? old[0].body.split('\n') : []), d.text || 'تحديث جديد في الطلبات'].slice(-5);
-  await self.registration.showNotification('طلبات البيت', { body: lines.join('\n'), tag, renotify: true, silent: false, vibrate: [120, 60, 120], icon: 'basket-192.png', badge: 'badge-96.png', dir: 'rtl', lang: 'ar' });
+  await self.registration.showNotification('طلبات البيت', { body: lines.join('\n'), tag, renotify: true, silent: false, vibrate: [120, 60, 120], icon: 'basket-192.png', badge: 'badge-96.png', timestamp: Date.now(), dir: 'rtl', lang: 'ar' });
 })()));
 self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.matchAll({ type: 'window' }).then(w => w[0] ? w[0].focus() : clients.openWindow('./'))) });

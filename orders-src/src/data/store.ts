@@ -61,7 +61,7 @@ export function applyRemote(ws: Wire[]): Wire[] {
 export function resetTo(rows: [Kind, string, Record<string, any>][], dirty = true) {
   docs.clear(); changed = new Set(); const ts = stamp()
   for (const [k, id, v] of rows) { const key = k + '/' + id; docs.set(key, { key, k, id, v, t: Object.fromEntries(Object.keys(v).map(f => [f, ts])), dirty: dirty ? ++rev : 0 }) }
-  for (const k of ['item', 'trip', 'member', 'act']) ver[k] = (ver[k] || 0) + 1
+  for (const k of ['group', 'item', 'trip', 'member', 'act']) ver[k] = (ver[k] || 0) + 1
   saveDocs([...docs.values()], true).catch(() => {}); emit(); onLocalChange()
 }
 export const dump = () => [...docs.values()].map(({ k, id, v }) => [k, id, v])

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { toast } from './ui-state'
 import { meta, setMeta } from './data/store'
-import { subscribePush, unsubscribePush } from './data/sync'
+import { session, subscribePush, testPush, unsubscribePush } from './data/sync'
 
 /** داخل صفحة معاينة مضمّنة: التنزيل والمايك والإشعارات محجوبة من المتصفح. */
 export const EMBED = (() => { try { return self !== top } catch { return true } })()
@@ -33,6 +33,16 @@ export async function enableNotify(member: string) {
   if (await Notification.requestPermission() !== 'granted') return toast('الإشعارات محظورة، اسمح بها من إعدادات الجوال')
   try { if (await subscribePush(member)) { setMeta('notify', true); chime(); toast('الإشعارات مفعّلة على هذا الجوال') } else toast('تعذّر التفعيل، أعد فتح التطبيق وحاول') }
   catch { toast('تعذّر التفعيل، تأكد من النت وحاول مرة أخرى') }
+}
+/** إعادة التثبيت تلغي إذن الجوال، فلا نعرض الإشعارات مفعّلة وهي متوقفة. */
+export async function refreshNotify(member: string) {
+  if (!meta.notify || !session()) return
+  if (!('Notification' in window) || Notification.permission !== 'granted') return setMeta('notify', false)
+  await subscribePush(member).catch(() => {})
+}
+export async function tryNotify(member: string) {
+  toast('أرسلنا إشعار تجربة، يصلك خلال ثوانٍ')
+  try { if (!await testPush(member)) toast('لم يكتمل التسجيل، أطفئ الإشعارات وشغّلها من جديد') } catch { toast('تعذّر الاتصال، تأكد من النت') }
 }
 export async function disableNotify() { await unsubscribePush().catch(() => {}); setMeta('notify', false) }
 
@@ -70,4 +80,4 @@ export async function pickTone(f: File) {
   catch { toast('تعذّر تشغيل هذا الملف، جرّب MP3') }
 }
 /** والتطبيق أمامك: تنبيه داخلي بصوت. أما وهو مغلق فالخادم يرسل إشعار الجوال. */
-export function notify(text: string) { if (!document.hidden) { toast(text); chime() } }
+export function notify(text: string) { if (document.hidden) return; toast(text); if (!meta.notify || meta.tone) chime() }

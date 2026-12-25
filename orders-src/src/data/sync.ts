@@ -53,7 +53,14 @@ export async function syncNow(): Promise<void> {
 }
 
 /** يسجّل هذا الجوال للإشعارات. تُعاد عند كل فتح لأن المتصفح قد يغيّر العنوان. */
-export async function subscribePush(member: string) {
+/** يرسل إشعار تجربة لهذا الجوال وحده، ويجدد التسجيل إن تبيّن أنه منتهٍ. */
+export async function testPush(member: string) {
+  const ask = (p_send: boolean) => rpc('orders_push_check', { p_key: session()!.key, p_endpoint: meta.pushEnd, p_send })
+  if (!await subscribePush(member) || !await ask(true)) return false
+  await new Promise(r => setTimeout(r, 6000))
+  return await ask(false) ? true : await subscribePush(member) && ask(true)
+}
+export async function subscribePush(member: string): Promise<boolean> {
   const s = session(); if (!s || !('serviceWorker' in navigator)) return false
   const reg = await navigator.serviceWorker.ready; if (!reg.pushManager) return false
   const base = { p_key: s.key, p_member: member, p_on: true }
@@ -62,8 +69,12 @@ export async function subscribePush(member: string) {
     const pub: string = await rpc('maqadi_push', { ...base, p_endpoint: null, p_p256dh: null, p_auth: null })
     sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(pub.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)) })
   }
+  else if (!await rpc('orders_push_check', { p_key: s.key, p_endpoint: sub.endpoint, p_send: false })) {
+    // الخادم لا يعرف هذا العنوان، وغالباً رفضته خدمة الإشعارات: نطلب عنواناً جديداً
+    await sub.unsubscribe(); meta.pushEnd = undefined; return subscribePush(member)
+  }
   const k = sub.toJSON().keys!
-  await rpc('maqadi_push', { ...base, p_endpoint: sub.endpoint, p_p256dh: k.p256dh, p_auth: k.auth }); return true
+  await rpc('maqadi_push', { ...base, p_endpoint: sub.endpoint, p_p256dh: k.p256dh, p_auth: k.auth }); setMeta('pushEnd', sub.endpoint); return true
 }
 export async function unsubscribePush() {
   const s = session(), sub = await (await navigator.serviceWorker?.getRegistration())?.pushManager?.getSubscription()
@@ -75,7 +86,7 @@ export async function joinHome(code: string) {
   if (key.length !== 12) throw new Error('bad_code')
   const r = await rpc('maqadi_sync', { p_key: key, p_since: 0, p_docs: [] })
   // رمز تطبيق المقاضي الأول لا يفتح هذا التطبيق
-  if (r.docs.some((d: Wire) => !['item', 'trip', 'member', 'act'].includes(d.k))) throw new Error('other_app')
+  if (r.docs.some((d: Wire) => !['group', 'item', 'trip', 'member', 'act'].includes(d.k))) throw new Error('other_app')
   stop(); resetTo([], false)
   setMeta('session', { key, role: r.role, since: 0, topic: r.topic }); await syncNow()
 }

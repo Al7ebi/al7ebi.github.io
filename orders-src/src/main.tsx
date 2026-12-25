@@ -3,9 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { BellRing, History, House, Users } from 'lucide-react'
 import './index.css'
 import { boot, meta, setMeta, uid, useMeta } from './data/store'
-import { session, setOnNew, startSync, subscribePush } from './data/sync'
+import { session, setOnNew, startSync } from './data/sync'
 import { handleBack, setUI, useUI, type Tab } from './ui-state'
-import { enableNotify, notify, unlockAudio } from './device'
+import { enableNotify, notify, refreshNotify, unlockAudio } from './device'
 import { me } from './actions'
 import { AddScreen, Home } from './ui/Home'
 import { Past } from './ui/Past'
@@ -25,7 +25,7 @@ function App() {
       {u.tab === 'past' && <Past />}{u.tab === 'family' && <Family />}
     </main>
     <nav aria-label="التبويبات" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-card pb-[env(safe-area-inset-bottom)]"><div className="mx-auto flex max-w-xl">{TABS.map(([k, t, I]) => <button key={k} type="button" aria-current={u.tab === k ? 'page' : undefined} onClick={() => setUI({ tab: k })} className={`flex h-16 flex-1 flex-col items-center justify-center gap-0.5 text-[14px] ${u.tab === k ? 'font-bold text-leaf' : 'text-mute'}`}><I size={24} strokeWidth={u.tab === k ? 2.4 : 1.8} />{t}</button>)}</div></nav>
-    {u.adding && <AddScreen />}{u.sheet && <Sheets s={u.sheet} />}{toastBox}
+    {u.adding && <AddScreen group={u.adding.group} />}{u.sheet && <Sheets s={u.sheet} />}{toastBox}
   </>
 }
 boot().then(() => {
@@ -34,6 +34,8 @@ boot().then(() => {
   startSync(); handleBack(); unlockAudio(); addEventListener('hashchange', () => { if (invited()) location.reload() })
   createRoot(document.getElementById('root')!).render(<App />)
   if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage('fill'))
-    .then(() => { if (meta.notify && Notification.permission === 'granted') return subscribePush(me().id) }).catch(() => {})
+    .then(() => refreshNotify(me().id)).catch(() => {})
+  let seen = Date.now()
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - seen > 36e5) { seen = Date.now(); refreshNotify(me().id) } })
   try { navigator.storage?.persist?.() } catch { }
 })
