@@ -11,7 +11,7 @@ self.addEventListener('message', e => { if (e.data === 'fill') e.waitUntil(fill(
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
-  const fresh = r.mode === 'navigate' || u.pathname.endsWith('/config.js');
+  const fresh = r.mode === 'navigate' || /\/(config\.js|manifest\.webmanifest)$/.test(u.pathname);
   const key = r.mode === 'navigate' ? './' : r;
   const saved = async () => (await (await caches.open(C)).match(key, { ignoreSearch: true }));
   const net = async () => { const a = await fetch(r); if (a.ok) { const k = a.clone(); e.waitUntil(caches.open(C).then(c => c.put(key, k))) } return a };
