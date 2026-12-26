@@ -1,8 +1,8 @@
 {
  "id": "/",
- "name": "ألعاب",
- "short_name": "ألعاب",
- "description": "صفحة الألعاب",
+ "name": "ألعاب الحبي",
+ "short_name": "ألعاب الحبي",
+ "description": "ألعاب الحبي",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "/",
