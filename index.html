@@ -5,7 +5,12 @@
 <title>ألعاب</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="soft-blobs/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ألعاب">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{color-scheme:dark}
@@ -13,19 +18,43 @@
 body{margin:0;min-height:100vh;background:#000;color:#fff;font:500 16px/1.5 Rubik,system-ui,sans-serif;padding:32px 20px}
 main{max-width:900px;margin:auto}
 h1{font-size:36px;font-weight:900;line-height:1.1;margin:0 0 24px}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
-a{color:inherit;text-decoration:none;font-weight:700;font-size:18px;text-align:center}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:20px 16px}
+a{color:inherit;text-decoration:none;font-weight:700;font-size:16px;line-height:1.35;text-align:center}
 a:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:24px}
-img{display:block;width:100%;aspect-ratio:1;border-radius:24px;margin-bottom:10px}
+img{display:block;width:100%;aspect-ratio:1;border-radius:20px;margin-bottom:8px}
+#ins{border:2px solid #FFC93C;border-radius:18px;padding:16px 18px;margin:0 0 26px;max-width:520px}
+#ins h2{font-size:19px;font-weight:900;line-height:1.3;margin:0 0 8px;color:#FFC93C}
+#ins h3{font-size:16px;font-weight:700;margin:10px 0 2px}#ins ol{margin:0;padding-inline-start:22px}#ins li{margin:3px 0}
+#ins p{margin:10px 0 0;color:#C9C5D3;font-size:15px}
+#ins button{font:700 17px Rubik,system-ui,sans-serif;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:#FFC93C;color:#000;cursor:pointer}
+#ins button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<main><h1>ألعاب</h1><div id="g"></div></main>
+<main><h1>ألعاب</h1>
+<section id="ins" hidden>
+<h2>ثبّت صفحة الألعاب كتطبيق</h2>
+<div id="and"><h3>أندرويد</h3><ol><li>افتح هذي الصفحة في كروم.</li><li>اضغط النقاط الثلاث فوق.</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li></ol></div>
+<div id="ios"><h3>آيفون</h3><ol><li>افتح هذي الصفحة في سفاري.</li><li>اضغط زر المشاركة (مربع فيه سهم لفوق).</li><li>اختر «إضافة إلى الشاشة الرئيسية»، ثم «إضافة».</li></ol></div>
+<button id="go" hidden>ثبّت الآن</button>
+<p>تثبّتها مرة وحدة، وكل لعبة جديدة أو تحديث ينزل لحاله.</p>
+</section>
+<div id="g"></div></main>
 <script>
-// no-cache: always ask the server for the latest list
-const load=()=>fetch('games.json',{cache:'no-cache'}).then(r=>r.json()).then(l=>{document.getElementById('g').textContent='';for(const x of l){const a=document.createElement('a'),i=new Image;a.href=x.path;i.src=x.icon;i.alt='';a.append(i,x.name);document.getElementById('g').append(a)}});
-load();addEventListener('pageshow',e=>{if(e.persisted)load()});
+// القائمة تُطلب من الخادم دائماً، ولا يُعاد رسمها إلا إذا تغيّرت
+const $=i=>document.getElementById(i);let shown='',page='';
+const load=async()=>{try{const t=await(await fetch('games.json',{cache:'no-cache'})).text();if(t===shown)return;const l=JSON.parse(t);shown=t;$('g').textContent='';for(const x of l){const a=document.createElement('a'),i=new Image;a.href=x.path;i.src=x.icon;i.alt='';a.append(i,x.name);$('g').append(a)}}catch{}};
+// عند الرجوع للتطبيق: حدّث القائمة، وإذا تغيّرت الصفحة نفسها أعد تحميلها
+const fresh=async()=>{load();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{});try{const r=await fetch('/',{cache:'no-cache'});if(!r.ok)return;const t=await r.text();if(page&&t!==page)location.reload();page=t}catch{}};
+fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});addEventListener('online',fresh);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// مستطيل التثبيت: يختفي داخل التطبيق المثبّت
+const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+$('ins').hidden=app;$('and').hidden=ios;$('ios').hidden=/Android/.test(ua);
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('go').hidden=false;$('and').hidden=$('ios').hidden=true});
+$('go').onclick=async()=>{if(!ask)return;const a=ask;ask=null;a.prompt();await a.userChoice;$('go').hidden=true;$('and').hidden=ios};
+addEventListener('appinstalled',()=>$('ins').hidden=true);
 </script>
 </body>
 </html>

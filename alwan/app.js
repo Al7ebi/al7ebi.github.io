@@ -233,9 +233,12 @@ function crop(c, i, n) { // حرّك الحواف؛ يبدأ بتخمين منا
 let bip; addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; }); addEventListener('appinstalled', () => $('install').hidden = true);
 if (matchMedia('(display-mode:standalone)').matches || navigator.standalone) $('install').hidden = true;
 $('install').onclick = async () => { if (bip) { const p = bip; bip = null; p.prompt(); return; } const ios = /iPhone|iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; ask('<h2>ثبّته على الجوال</h2>' + (ios ? '<ol><li>افتح الرابط في سفاري.</li><li>اضغط زر المشاركة.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li></ol>' : '<ol><li>افتح الرابط في كروم.</li><li>اضغط النقاط الثلاث فوق.</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li></ol>'), [['تمام', null, 'go']]); };
+let newer = false; const swap = () => { if (newer && !S && !dlg.open && !location.hash) location.reload(); };
+if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { newer = true; swap(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => { }); swap(); } });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active?.postMessage('fill')).catch(() => { });
 
 /* ---------- التنقل ---------- */
-let hy = 0; function route() { const id = location.hash.slice(1); if (dlg.open) dlg.close(); if (id && entry(id)) { if (!$('home').hidden) hy = scrollY; history.replaceState({ in: hy || S === null ? 1 : 0 }, ''); set.lv = id[0] === 'x' ? 'r' : id[0]; if (id[0] === 'r') set.pool = (+id.slice(1) - 1) / 50 | 0; store.set('set', set); open(id); } else { home(); scrollTo(0, hy); } }
+let hy = 0; function route() { const id = location.hash.slice(1); if (dlg.open) dlg.close(); if (id && entry(id)) { if (!$('home').hidden) hy = scrollY; history.replaceState({ in: hy || S === null ? 1 : 0 }, ''); set.lv = id[0] === 'x' ? 'r' : id[0]; if (id[0] === 'r') set.pool = (+id.slice(1) - 1) / 50 | 0; store.set('set', set); open(id); } else { home(); scrollTo(0, hy); swap(); } }
 let first = true; addEventListener('hashchange', () => { first = false; route(); });
 document.fonts.load('700 20px Baloo', '١2').catch(() => { }).finally(() => { hero(); route(); if (first) history.replaceState(null, ''); });
