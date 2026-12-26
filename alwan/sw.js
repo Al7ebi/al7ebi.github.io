@@ -1,5 +1,5 @@
 // يعمل بدون نت. يلمس ذاكرته فقط (alwan-) لأن الموقع نفسه يستضيف تطبيقات أخرى.
-const C = 'alwan-3', FILES = ['./', 'style.css', 'app.js', 'art.js', 'levels.js', 'myimg.js', 'manifest.webmanifest', 'icon-192.png', ...['500', '700', '800'].flatMap(w => [`fonts/arabic-${w}.woff2`, `fonts/latin-${w}.woff2`])];
+const C = 'alwan-4', FILES = ['./', 'style.css', 'app.js', 'art.js', 'levels.js', 'myimg.js', 'manifest.webmanifest', 'icon-192.png', ...['500', '700', '800'].flatMap(w => [`fonts/arabic-${w}.woff2`, `fonts/latin-${w}.woff2`])];
 const fill = async () => { const c = await caches.open(C); await Promise.all(FILES.map(async f => { if (!(await c.match(f))) await c.add(new Request(f, { cache: 'reload' })); })); };
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(fill()); });
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('alwan-') && k !== C) await caches.delete(k); await clients.claim(); })()));

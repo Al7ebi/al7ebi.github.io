@@ -44,4 +44,4 @@ def spread(a):  # لا رسمتين من نفس النوع متتاليتين، 
 for k in L: spread(L[k])
 for k, v in L.items(): print(k, len(v), 'مناطق', [x['n'] for x in v][:50], 'ألوان', min(x['c'] for x in v), max(x['c'] for x in v), 'auto max', max(x['au'] / x['n'] for x in v), 'bad', [(x['style'], x['q'], x['n'], x['au'], round(x['md'])) for x in v if x['pen'] > 9][:12])
 rows = {k: [[x['style'], x['seed'], x['q'], x['n'], x['c'], x['name'], x['tall']] for x in v] for k, v in L.items()}
-open('alwan/levels.js', 'w').write('// مولّد من alwan-src/build.py — [النمط، البذرة، التفصيل، المناطق، الألوان، الاسم، طولية]\nexport const LEVELS = {\n' + ',\n'.join(f"  {k}: [\n" + ',\n'.join('    ' + json.dumps(r, ensure_ascii=False) for r in v) + '\n  ]' for k, v in rows.items()) + '\n};\n')
+open('alwan/levels.js', 'w').write('// مولّد من alwan-src/build.py — [النمط، البذرة، التفصيل، المناطق، الألوان، الاسم، طولية]\nexport const LEVELS = {\n' + ',\n'.join(f"  {k}: [\n" + ',\n'.join('    ' + json.dumps(r, ensure_ascii=False) for r in v) + '\n  ]' for k, v in rows.items()) + '\n};\nexport const REPLACED = [];\n')

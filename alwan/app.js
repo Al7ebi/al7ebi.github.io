@@ -1,11 +1,12 @@
 import { make, analyse, paint, mix } from './art.js';
-import { LEVELS } from './levels.js';
+import { LEVELS, REPLACED } from './levels.js';
 import { getImg, putImg, delImg, guessCrop, segment, regionAt, tint, pixel } from './myimg.js';
 const $ = i => document.getElementById(i), DPR = () => Math.min(2.5, devicePixelRatio || 1);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('alwan:' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('alwan:' + k, JSON.stringify(v)); } catch { } }, del(k) { try { localStorage.removeItem('alwan:' + k); } catch { } } };
 const LV = { b: ['مبتدئ', '#17857A'], m: ['متوسط', '#3355B8'], a: ['متقدم', '#B52C62'], r: ['عشوائي', '#C2501A'] };
 const FREE = ['#E53935', '#F2545B', '#FF8552', '#FFB01F', '#FFD84A', '#FFF1B8', '#C9E265', '#6BBF59', '#2F7D3E', '#1F9E8F', '#7FDBD0', '#BFE8FF', '#4DB6E2', '#2F5FB5', '#1E2A5E', '#7A6FF0', '#5B2A86', '#C9B6F2', '#FF8FB8', '#C2185B', '#FFD9C2', '#C68B59', '#7A4A2B', '#FFFFFF', '#B4B0BC', '#26222E'];
 let set = store.get('set', { ar: true, lv: 'b', pool: 0 }), sum = store.get('sum', {});
+if (store.get('ver', 1) < 2) { for (const id of REPLACED) { store.del('n:' + id); store.del('f:' + id); delete sum[id]; } store.set('sum', sum); store.set('ver', 2); } // لوحات تبدّلت رسمتها
 const num = n => set.ar ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
 const inkOn = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return r * .3 + g * .59 + b * .11 > 150 ? '#26222E' : '#fff'; };
 const listOf = l => l === 'r' ? LEVELS.r.slice(set.pool * 50, set.pool * 50 + 50).map((e, i) => [e, 'r' + (set.pool * 50 + i + 1), i + 1]) : LEVELS[l].map((e, i) => [e, l + (i + 1), i + 1]);
