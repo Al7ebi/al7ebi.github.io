@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ألوان وأرقام</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="موقع تلوين بالأرقام: ٢٠٠ لوحة بأربعة مستويات">
+<meta name="theme-color" content="#FFC93C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ألوان وأرقام">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header class="hero">
+    <canvas id="hero" width="900" height="900" aria-hidden="true"></canvas>
+    <div class="ht">
+      <h1>ألوان وأرقام</h1>
+      <p>اختر رسمة، واتبع الرقم أو لوّن على كيفك.</p>
+      <button id="resume" class="big" hidden></button>
+      <button id="install" class="ghost">ثبّته على الجوال</button>
+    </div>
+  </header>
+  <nav id="tabs" role="tablist" aria-label="المستوى"></nav>
+  <div class="bar"><p id="info"></p><button id="more" class="chip" hidden>٥٠ جديدة</button><button id="digits" class="chip"></button></div>
+  <section id="grid" aria-live="off"></section>
+</main>
+
+<main id="play" hidden>
+  <header class="top">
+    <button id="back" class="ic" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="tt"><b id="name"></b><i class="pb"><s id="prog"></s></i></div>
+    <span id="pct"></span>
+    <button id="menu" class="ic" aria-label="خيارات"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button>
+  </header>
+  <div class="seg" role="tablist"><button data-m="n">بالأرقام</button><button data-m="f">على كيفك</button></div>
+  <div id="stage"><canvas id="cv"></canvas><p id="tip" role="status"></p><button id="fit" class="ic" aria-label="عرض كامل الرسمة" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="tools" id="tools"></div>
+  <div id="pal"></div>
+</main>
+
+<dialog id="dlg"></dialog>
+<input type="color" id="pick" aria-label="اختيار لون" tabindex="-1">
+<script type="module" src="app.js"></script>
+</body>
+</html>
