@@ -70,3 +70,4 @@ ol{list-style:arabic-indic}
 
 .zero{fill:var(--line)}.open .hd{fill:none;stroke:#E5533D;stroke-width:3}.stage.mem .mod>svg{width:min(80%,300px)!important}
 @media(max-width:560px){.p1 .stage:not(.col,.ht){grid-template-columns:1fr}.p1 .stage:not(.col,.ht) .mod>svg,.p1 .stage:not(.col,.ht) .pair:not(:has(.op)){width:min(62%,220px)}.p1 .stage:not(.col,.ht) .tgt>svg{max-width:330px}}
+.cue{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--main);margin-top:6px;font-size:15px}
