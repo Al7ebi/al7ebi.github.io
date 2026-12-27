@@ -28,5 +28,10 @@
   "name": "لمّاح",
   "path": "lammah/",
   "icon": "lammah/icon-512.png"
+ },
+ {
+  "name": "لون يومك",
+  "path": "lawn/",
+  "icon": "lawn/icon-512.png"
  }
 ]
