@@ -23,5 +23,10 @@
   "name": "مين يعرف؟",
   "path": "yaref/",
   "icon": "yaref/icon-512.png"
+ },
+ {
+  "name": "لمّاح",
+  "path": "lammah/",
+  "icon": "lammah/icon-512.png"
  }
 ]
