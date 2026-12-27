@@ -1,0 +1,39 @@
+{
+ "id": "/yaref/",
+ "name": "مين يعرف؟",
+ "short_name": "مين يعرف؟",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/yaref/",
+ "scope": "/yaref/",
+ "display": "standalone",
+ "background_color": "#ee6448",
+ "theme_color": "#ee6448",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "description": "لعبة أسئلة جماعية للجمعات والفصول"
+}

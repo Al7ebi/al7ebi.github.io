@@ -18,5 +18,10 @@
   "name": "ألوان وأرقام",
   "path": "alwan/",
   "icon": "alwan/icon-512.png"
+ },
+ {
+  "name": "مين يعرف؟",
+  "path": "yaref/",
+  "icon": "yaref/icon-512.png"
  }
 ]
