@@ -49,9 +49,10 @@ export const paint = {
       const n = at(D, 4, 6, 8, 9), k = at(D, 6, 10, 15, 20), c = Array(n * n).fill(-1), fr = r.some(range(n * n), k); fr.forEach((x, i) => c[x] = i);
       const nb = i => [i % n ? i - 1 : -1, i % n < n - 1 ? i + 1 : -1, i - n, i < n * n - n ? i + n : -1].filter(v => v >= 0);
       let left = n * n - k; while (left) { const i = r.i(0, n * n - 1); if (c[i] < 0) { const o = nb(i).filter(j => c[j] >= 0); if (o.length) { c[i] = c[r.pick(o)]; left--; } } }
-      const adj = range(k).map(() => new Set); c.forEach((v, i) => nb(i).forEach(j => c[j] !== v && adj[v].add(c[j])));
+      // الجيران بالخط وبالزاوية
+      const nb8 = i => range(n * n).filter(j => j !== i && Math.abs(i % n - j % n) < 2 && Math.abs(((i / n) | 0) - ((j / n) | 0)) < 2), adj = range(k).map(() => new Set); c.forEach((v, i) => nb8(i).forEach(j => c[j] !== v && adj[v].add(c[j])));
       const sol = m => { const a = Array(k).fill(-1), P = pal(r, m); let cnt = 0; const go = d => { if (++cnt > 2e4) return false; if (d === k) return true; let bi = -1, bs = -1; for (let i = 0; i < k; i++) if (a[i] < 0) { const s = new Set([...adj[i]].map(j => a[j]).filter(v => v >= 0)).size * 100 + adj[i].size; if (s > bs) bs = s, bi = i; } for (const p of r.sh(P)) if (![...adj[bi]].some(j => a[j] === p)) { a[bi] = p; if (go(d + 1)) return true; a[bi] = -1; } return false; }; return go(0) && { a, P }; };
-      const s = sol(3) || (D > .6 && sol(4)); if (!s) return; const lock = r.some(range(k), at(D, 1, 2, 4, 5)), fix = s.a.map((v, i) => lock.includes(i) ? v : -1);
+      const s = sol(3) || sol(4) || (D > 1 && sol(5)); if (!s) return; const lock = r.some(range(k), at(D, 1, 2, 4, 5)), fix = s.a.map((v, i) => lock.includes(i) ? v : -1);
       return { b: 'paint', g: { t: 'm', n, c }, ans: s.a, fix, lock, rule: 'map', adj: adj.map(x => [...x]), pal: s.P };
     });
   },

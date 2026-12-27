@@ -21,6 +21,7 @@ export const B = {
       const g = S('g', tf ? { transform: TF[tf] } : {}), ps = G.r.map((d, i) => { const e = S('path', { d, class: 'rg' + (G.line ? ' flat' : ''), 'fill-rule': 'evenodd' }); e.style.fill = c[i] >= 0 ? COL[c[i]] : ''; if (live) e.dataset.i = i; g.append(e); return e; });
       if (G.line) g.append(S('path', { d: G.line, class: 'edge' }));
       if (p.g.t === 'q' || p.g.t === 'h' && 0) g.append(S('path', { d: 'M0 0H100V100H0Z', class: 'edge' }));
+      if (p.rule === 'map') p.lock.forEach(z => { const n = p.g.n, i = p.g.c.indexOf(z), u = 100 / n, k = u * .42 / 24; g.append(S('g', { transform: `translate(${(i % n + .5) * u - 12 * k} ${(((i / n) | 0) + .5) * u - 12 * k}) scale(${k})`, 'pointer-events': 'none' }, S('circle', { cx: 12, cy: 12, r: 17, fill: '#fff' }), S('path', { d: 'M5 11H19V21H5Z', fill: '#17243A' }), S('path', { d: 'M8 11V7a4 4 0 0 1 8 0V11', fill: 'none', stroke: '#17243A', 'stroke-width': 2.600 }))); });
       if (p.ax && live) g.append(S('path', { d: p.ax === 'v' ? 'M50 -2V102' : p.ax === '+' ? 'M50 -2V102M-2 50H102' : 'M50 -2V102M-2 50H102', class: 'axis' }));
       const v = S('svg', { viewBox: `-2 -2 104 ${HH + 4}`, class: 'pic' }, g); if (p.txt) p.txt.forEach((t, i) => { const w = p.g.w, s = 100 / w; v.append(T((i % w + .5) * s, (((i / w) | 0) + .5) * s, s * [.46, .46, .4, .32][t.length], t, 'tx lt')); }); return { v, ps };
     };

@@ -59,7 +59,7 @@ async function play(s, l, i) {
   app.replaceChildren(top(SEC.find(x => x[0] === s)[1], `/${s}/${l}`, D(`${LV[l]}، ${per > 1 && ids.length > 1 ? `${n3(st + 1)}–${n3(st + ids.length)}` : n3(st + 1)} من ${n3(50)}`)), H('main', { class: 'cards' }, ids.map(k => card(P[l][k], s, l, k, foot))), nav); foot(); active = cards[0]; scrollTo(0, 0);
 }
 function card(q, s, l, i, foot) {
-  const id = `${s}.${l}.${i}` + (q.L ? '.' + set.lang : ''), p = q.L ? { ...q[set.lang], k: q.k } : q, [name, how] = K[q.k], el = H('article', { class: 'card' + (isDone(s, l, i) ? ' solved' : '') }); let hist = [], fails = 0, won = false, hid = false, b;
+  const id = `${s}.${l}.${i}` + (q.L ? '.' + set.lang : '') + (q.k === 'pmap' ? '.v2' : ''), p = q.L ? { ...q[set.lang], k: q.k } : q, [name, how] = K[q.k], el = H('article', { class: 'card' + (isDone(s, l, i) ? ' solved' : '') }); let hist = [], fails = 0, won = false, hid = false, b;
   const X = { N, ar: set.dig === 'ar', ltr: q.L && set.lang === 'en', off: () => won || hid, pre: () => { active = me; hist.push(JSON.stringify(b.get())); if (hist.length > 200) hist.shift(); el.classList.remove('no'); }, chg: () => { keep(); btns(); msg(''); const c = b.check(set.chk === 'now'); if (c.ok && (b.auto || set.chk === 'now')) return win(); if (b.why?.()) msg(b.why()); if (set.chk === 'now' && !b.auto) { b.clean?.(); if (c.bad.length) b.mark?.(c.bad); } } };
   b = B[p.b](p, X); const keep = () => { delete wip[id]; wip[id] = b.get(); const k = Object.keys(wip); if (k.length > 80) delete wip[k[0]]; save('wip', wip); };
   const m = H('p', { class: 'say', role: 'status' }), msg = (t, c = '') => { m.replaceChildren(...[t].flat()); m.className = 'say ' + c; }, first = JSON.stringify(b.get());

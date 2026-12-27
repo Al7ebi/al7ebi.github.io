@@ -106,8 +106,8 @@ def ver(s,l,i,L,p,k):
     if k=='pmap':
       n,c=p['g']['n'],p['g']['c'];a=p['ans']
       for x in range(n*n):
-        for y in nbr(x,n,n):
-          if c[x]!=c[y] and a[c[x]]==a[c[y]]: e('لونان متجاوران متشابهان')
+        for y in range(n*n):
+          if x!=y and max(abs(x%n-y%n),abs(x//n-y//n))==1 and c[x]!=c[y] and a[c[x]]==a[c[y]]: e('لونان متلامسان متشابهان')
       if any(p['fix'][z]!=a[z] for z in p['lock']): e('المقفل يخالف الحل')
       for z in range(max(c)+1):
         q=[t for t in range(n*n) if c[t]==z];st=[q[0]];S={q[0]}
