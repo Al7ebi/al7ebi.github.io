@@ -3,7 +3,9 @@ import { COL, cross } from './geom.js';
 export const S = (t, a = {}, ...k) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const x in a) if (a[x] !== undefined) e.setAttribute(x, a[x]); e.append(...k.flat().filter(x => x !== null && x !== undefined)); return e; };
 export const H = (t, a = {}, ...k) => { const e = document.createElement(t); for (const x in a) { if (x.startsWith('on')) e[x] = a[x]; else if (x.startsWith('aria-')) e.setAttribute(x, a[x]); else if (a[x] !== undefined && a[x] !== false) e.setAttribute(x, a[x] === true ? '' : a[x]); } e.append(...k.flat().filter(x => x !== null && x !== undefined)); return e; };
 export const svg = (w, h, cls, ...k) => S('svg', { viewBox: `0 0 ${w} ${h}`, class: cls || '' }, ...k);
-export const T = (x, y, s, t, c, o = {}) => { const e = S('text', { x, y, 'font-size': s, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: c || 'tx', ...o }); e.textContent = t; return e; };
+// الأرقام تطلع نازلة عن الوسط بهذا الخط، فنرفعها شوي
+export const digitUp = e => e.setAttribute('dy', /^[\d٠-٩]+$/.test(e.textContent) ? '-.09em' : 0);
+export const T = (x, y, s, t, c, o = {}) => { const e = S('text', { x, y, 'font-size': s, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: c || 'tx', ...o }); e.textContent = t; digitUp(e); return e; };
 const star = (n, R, q, o = 0) => 'M' + Array.from({ length: 2 * n }, (_, i) => { const a = o + i * Math.PI / n, r = i % 2 ? q : R; return (12 + r * Math.sin(a)).toFixed(2) + ' ' + (12 - r * Math.cos(a)).toFixed(2); }).join('L') + 'Z';
 const ng = (n, R = 10, o = 0) => star(n, R, R * Math.cos(Math.PI / n), o);
 export const ICONS = [ // ٢٤ رمزاً في مربع 24×24

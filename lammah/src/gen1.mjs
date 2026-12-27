@@ -152,7 +152,7 @@ export const lines = {
   threads(r, D) {
     const n = at(D, 3, 4, 5, 7), rows = at(D, 2, 3, 3, 4), lv = [range(n)]; for (let i = 0; i < rows; i++) lv.push(tries(99, () => { const s = r.sh(range(n)); return n < 4 || s.filter((v, j) => v === lv[lv.length - 1][j]).length < 2 ? s : null; }) || r.sh(range(n)));
     const end = lv[lv.length - 1]; if (end.every((v, i) => v === i)) return; const names = r.sh(range(9)).slice(0, n).map(v => v + 1);
-    return { b: 'fill', deco: { t: 'thr', n, lv, names, col: D < 1 ? 1 : 0 }, w: n, cells: range(n).map(i => ({ x: i, y: 0, a: names[end.indexOf(i)] })), keys: names.slice().sort((a, b) => a - b) };
+    return { b: 'fill', deco: { t: 'thr', n, lv, names, col: D < 1 ? 1 : 0 }, w: n, cells: range(n).map(i => ({ x: i, y: 0, a: names[end[i]] })), keys: names.slice().sort((a, b) => a - b) };
   },
   untangle(r, D) {
     const n = at(D, 5, 8, 11, 15);

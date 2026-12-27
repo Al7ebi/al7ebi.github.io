@@ -20,6 +20,15 @@ function place(r, W, H, list, dirs, fill) { // زرع كلمات/أعداد با
   for (const w of list) { let n = 0; const c = [...w]; for (let i = 0; i < W * H; i++) for (const [dx, dy] of DIR8) { const x = i % W, y = (i / W) | 0, ex = x + dx * (c.length - 1), ey = y + dy * (c.length - 1); if (ex < 0 || ey < 0 || ex >= W || ey >= H) continue; if (c.every((h, k) => out[(y + dy * k) * W + x + dx * k] === h)) n++; } if (n !== 1) return null; }
   return { g: out, p: list.map(w => at.find(a => a[0] === w)[1]) };
 }
+// يرفض السلسلة إذا كانت قاعدة ثانية معروفة تعطي جواباً مختلفاً
+function twoRules(s, miss) {
+  const n = s.length, K = range(n).filter(i => !miss.includes(i)), F = [i => [1, i], i => [1, i, i * i], i => [1, (i + 1) >> 1, i >> 1], i => i % 2 ? [0, 0, 1, i >> 1] : [1, i >> 1, 0, 0]];
+  return F.some(f => {
+    const k = f(0).length, M = K.map(i => [...f(i), s[i]]); if (K.length <= k) return false; let r = 0;
+    for (let c = 0; c < k; c++) { const p = M.findIndex((m, j) => j >= r && Math.abs(m[c]) > 1e-9); if (p < 0) return false; [M[r], M[p]] = [M[p], M[r]]; const d = M[r][c]; M[r] = M[r].map(v => v / d); M.forEach((m, j) => { if (j !== r) { const q = m[c]; M[j] = m.map((v, t) => v - q * M[r][t]); } }); r++; }
+    if (M.slice(r).some(m => Math.abs(m[k]) > 1e-6)) return false; return miss.some(i => Math.abs(sum(f(i).map((v, j) => v * M[j][k])) - s[i]) > 1e-6);
+  });
+}
 export const nums = {
   search(r, D) {
     const n = at(D, 6, 8, 9, 10), k = at(D, 5, 8, 12, 16), len = D < 1 ? 3 : 4;
@@ -49,7 +58,7 @@ export const nums = {
       [() => range(n).map(i => a + i * d), () => range(n).map(i => a + 60 + d * 5 - i * d), () => { let v = a; return range(n).map(i => i ? v += i % 2 ? d : d + e : v); }],
       [() => { let v = a; return range(n).map(i => i ? v += i * e : v); }, () => { let v = r.i(1, 4); return range(n).map(i => i ? v *= 2 : v); }, () => { let v = a + 20; return range(n).map(i => i ? v += i % 2 ? d + e : -d : v); }, () => { const b = [r.i(1, 5), r.i(2, 7)]; while (b.length < n) b.push(b[b.length - 1] + b[b.length - 2]); return b; }],
       [() => range(n).map(i => (i + 1 + (a % 4)) ** 2 + e), () => { let v = r.i(1, 4); return range(n).map(i => i ? v = v * 2 + (e % 4 + 1) : v); }, () => range(8).map(i => i % 2 ? 50 - (i >> 1) * e : a + (i >> 1) * d), () => { let v = r.i(2, 5); return range(n).map(i => i ? v = i % 2 ? v + e : v * 2 : v); }, () => range(n).map(i => (i + 1) * (i + 2) + (a % 5)), () => { let v = r.i(1, 3); return range(5).map(i => i ? v = v * 3 - (e % 3) : v); }]][Math.floor(D)];
-    const s = r.pick(F)(), miss = D < .5 ? [s.length - 1] : D < 2 ? [s.length - 1, ...(r.p(.5) ? [r.i(2, s.length - 3)] : [])] : [s.length - 1, s.length - 2].slice(0, r.i(1, 2)); return s.every(v => v >= 0 && v < 1000) && uniq(s).length === s.length && { b: 'fill', w: s.length, h: 1, wide: 1, ser: 1, cells: s.map((v, x) => ({ x, y: 0, ...(miss.includes(x) ? { a: v } : { v }) })), max: 1 };
+    const s = r.pick(F)(), miss = D < .5 ? [s.length - 1] : D < 2 ? [s.length - 1, ...(r.p(.5) ? [r.i(2, s.length - 3)] : [])] : [s.length - 1, s.length - 2].slice(0, r.i(1, 2)); return s.every(v => v >= 0 && v < 1000) && uniq(s).length === s.length && !twoRules(s, miss) && { b: 'fill', w: s.length, h: 1, wide: 1, ser: 1, cells: s.map((v, x) => ({ x, y: 0, ...(miss.includes(x) ? { a: v } : { v }) })), max: 1 };
   },
   algebra(r, D) {
     const k = at(D, 2, 3, 3, 4), sh = r.some(range(6), k), v = uniq(range(20).map(() => r.i(1, at(D, 9, 12, 15, 20)))).slice(0, k); if (v.length < k) return; const eq = [], S = i => ({ s: sh[i] }), C = r.i(2, 3);
@@ -90,7 +99,7 @@ export const letters = {
     return tries(200, () => { const h = ham(r, n, n, n * n * 9), k = r.i(0, h.length - len), p = h.slice(k, k + len), g = range(n * n).map(i => p.includes(i) ? seq[p.indexOf(i)] : r.pick(A)); if (g.filter(c => c === seq[0]).length > 1) return; return { b: 'path', m: { t: 'sq', w: n, h: n }, open: 1, txt: g, s: p[0], seq, ans: p }; });
   }),
   lmiss: both((r, D, L) => {
-    return tries(60, () => { const x = word(r, L, 'mi', LEN[L](D)[0], LEN[L](D)[1]), c = [...x.w], k = at(D, 1, 1, 2, 3), h = r.some(range(c.length), Math.min(k, c.length - 2)); if (flat[L].filter(o => o.c === x.c && o.n === x.n && [...o.w].every((q, i) => h.includes(i) || q === c[i])).length > 1) return; const need = uniq(h.map(i => c[i])); return { b: 'fill', deco: { t: 'cat', cat: x.c }, w: c.length, rtl: L === 'ar', cells: c.map((a, i) => ({ x: i, y: 0, ...(h.includes(i) ? { a } : { v: a }) })), keys: [...need, ...r.some(ALPHA[L].filter(a => !need.includes(a)), at(D, 4, 6, 8, 10))].sort((p, q) => p.localeCompare(q, 'ar')) }; });
+    return tries(60, () => { const x = word(r, L, 'mi', LEN[L](D)[0], LEN[L](D)[1]), c = [...x.w], k = at(D, 1, 1, 2, 3), h = r.some(range(c.length), Math.min(k, c.length - 2)); if (flat[L].filter(o => o.c === x.c && o.n === x.n && [...o.w].every((q, i) => h.includes(i) || q === c[i])).length > 1) return; const need = uniq(h.map(i => c[i])); return { b: 'fill', deco: { t: 'cat', cat: x.c }, w: c.length, rtl: L === 'ar', cells: c.map((a, i) => ({ x: i, y: 0, ...(h.includes(i) ? { a } : { v: a }) })), keys: [...need, ...r.some(ALPHA[L].filter(a => !need.includes(a) && !(x.w === 'WAVE' && a === 'C')), at(D, 4, 6, 8, 10))].sort((p, q) => p.localeCompare(q, 'ar')) }; });
   }),
 };
 // ——— المتاهات ———
