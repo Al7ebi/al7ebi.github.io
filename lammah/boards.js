@@ -26,8 +26,8 @@ export const B = {
     };
     const t = pic(a, p.tf, 1); t.v.classList.add('tap');
     const draw = () => t.ps.forEach((e, i) => { e.style.fill = a[i] >= 0 ? COL[a[i]] : ''; e.classList.remove('bad'); });
-    t.v.addEventListener('click', e => { const i = e.target.dataset?.i; if (i === undefined || lock.has(+i) || X.off()) return; X.pre(); a[i] = a[i] === cur ? -1 : cur; draw(); X.chg(); });
-    const pb = p.pal.map(c => H('button', { class: 'sw', style: `--c:${COL[c]}`, 'aria-label': COLN[c], 'aria-pressed': c === cur, onclick: () => { cur = c; pb.forEach((b, i) => b.setAttribute('aria-pressed', p.pal[i] === c)); } }, p.lkey ? H('span', {}, p.lkey.find(k => k[1] === c)[0]) : ''));
+    t.v.addEventListener('click', e => { const i = e.target.dataset?.i; if (i === undefined || lock.has(+i) || X.off() || a[i] === cur) return; X.pre(); a[i] = cur; draw(); X.chg(); });
+    const pk = [...p.pal, -1], pb = pk.map(c => H('button', { class: 'sw' + (c < 0 ? ' er' : ''), style: c < 0 ? '' : `--c:${COL[c]}`, 'aria-label': c < 0 ? 'ممحاة' : COLN[c], 'aria-pressed': c === cur, onclick: () => { cur = c; pb.forEach((b, i) => b.setAttribute('aria-pressed', pk[i] === c)); } }, c < 0 ? svg(24, 24, '', S('path', { d: 'M9 19L3.500 13.500L13 4L20 11L12 19ZM8 9L15 16M9 19H20', class: 'arr' })) : p.lkey ? H('span', {}, p.lkey.find(k => k[1] === c)[0]) : ''));
     const model = p.m && pair(pic(p.m).v, p.m2 && op('+'), p.m2 && pic(p.m2).v);
     const legend = p.key ? H('div', { class: 'legend' }, p.key.map(([x, y]) => H('span', {}, chip(x), '←', chip(y)))) : p.mix ? H('div', { class: 'legend' }, [[0, 9, 2], [9, 1, 6], [0, 1, 4]].map(([x, y, z]) => H('span', {}, chip(x), '+', chip(y), '=', chip(z)))) : null;
     const bad = () => range(n).filter(i => !lock.has(i) && a[i] >= 0 && (p.rule === 'map' ? p.adj[i].some(j => a[j] === a[i]) : a[i] !== p.ans[i]));
