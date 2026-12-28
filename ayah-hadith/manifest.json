@@ -1,0 +1,21 @@
+{
+  "name": "آية وحديث",
+  "short_name": "آية وحديث",
+  "description": "آية قرآنية أو حديث من صحيح البخاري يومياً مع إشعارات وتنبيه صوتي هادئ",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F0",
+  "theme_color": "#1B5E4B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
