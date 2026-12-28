@@ -1,5 +1,5 @@
 // Network first, so updates always arrive; the saved copy is used when offline.
-const C='games-v13',CORE=['/','/games.json','/manifest.webmanifest','/apps-192.png','/assets/fonts.css','/soft-blobs/','/soft-blobs-2/','/number-hunt/','/number-hunt/fonts.css','/wamda/','/alwan/','/yaref/','/yaref/fonts.css','/lammah/','/lawn/','/ayah-hadith/','/multiplication/'];
+const C='games-v14',CORE=['/','/games.json','/manifest.webmanifest','/apps-192.png','/assets/fonts.css','/soft-blobs/','/soft-blobs-2/','/number-hunt/','/number-hunt/fonts.css','/wamda/','/alwan/','/yaref/','/yaref/fonts.css','/lammah/','/lawn/','/ayah-hadith/','/multiplication/','/jadwali/'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('games-')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;

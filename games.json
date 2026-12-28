@@ -52,5 +52,11 @@
   "path": "multiplication/",
   "icon": "multiplication/icon-512.png",
   "section": "تعليم"
+ },
+ {
+  "name": "جدولي",
+  "path": "jadwali/",
+  "icon": "jadwali/icon-512.png",
+  "section": "تعليم"
  }
 ]
