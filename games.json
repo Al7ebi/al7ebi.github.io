@@ -46,5 +46,11 @@
   "path": "lawn/",
   "icon": "lawn/icon-512.png",
   "section": "مهام"
+ },
+ {
+  "name": "جدول الضرب",
+  "path": "multiplication/",
+  "icon": "multiplication/icon-512.png",
+  "section": "تعليم"
  }
 ]

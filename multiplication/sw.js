@@ -1,0 +1,6 @@
+// الشبكة أولاً حتى يوصل كل تحديث، والنسخة المحفوظة بدون نت. يلمس ذاكرته فقط (multiplication-).
+const C='multiplication-1',FILES=["./","manifest.webmanifest","icon-192.png","../assets/fonts.css","../assets/rubik-arabic-500-normal.woff2","../assets/rubik-arabic-700-normal.woff2","../assets/rubik-arabic-900-normal.woff2","../assets/rubik-latin-500-normal.woff2","../assets/rubik-latin-700-normal.woff2","../assets/rubik-latin-900-normal.woff2"];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.map(u=>c.add(new Request(u,{cache:'reload'}))))))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('multiplication-')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+ e.respondWith(fetch(r.mode==='navigate'?r:new Request(r,{cache:'no-cache'})).then(a=>{if(a.ok&&a.status===200){const k=a.clone();e.waitUntil(caches.open(C).then(c=>c.put(r,k)))}return a}).catch(()=>caches.open(C).then(c=>c.match(r,{ignoreSearch:true})).then(a=>a||Response.error())))});
