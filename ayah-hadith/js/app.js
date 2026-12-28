@@ -193,10 +193,7 @@ function banner(title, text) {
 
 /* ===== الأحداث ===== */
 function go(view) {
-  if (!$("view-quran").hidden) Quran.leave();
-  for (const v of ["today", "quran", "settings"]) $("view-" + v).hidden = v !== view;
-  store.set("ah.view", view);
-  if (view === "quran") Quran.enter();
+  for (const v of ["today", "settings"]) $("view-" + v).hidden = v !== view;
   if (view === "today" && item) drawItem();
   document.querySelectorAll("nav button").forEach(b => b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
 }
@@ -235,10 +232,9 @@ document.addEventListener("visibilitychange", () => document.hidden || tick());
 
 /* ===== البداية ===== */
 if (settings.notify && !(Notify.supported() && Notification.permission === "granted")) settings.notify = false;
-/* من كان يقرأ القرآن يعود إليه مباشرة عند فتح التطبيق */
 function start() {
   applySettings(); drawDate(); render();
-  go(store.get("ah.view", "") === "quran" ? "quran" : "today");
+  go("today");
   tick(); setInterval(tick, 15000);
   navigator.storage?.persist?.().catch(() => {});
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

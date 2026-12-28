@@ -1,5 +1,4 @@
 @font-face{font-family:Scheherazade;src:url(../fonts/scheherazade.woff2);font-display:swap}
-@font-face{font-family:Hafs;src:url(../fonts/uthmanic-hafs.ttf);font-display:block}
 @font-face{font-family:Amiri;font-weight:700;src:url(../fonts/amiri-bold.woff2);font-display:swap}
 @font-face{font-family:Cairo;font-weight:500;src:url(../fonts/cairo-500.woff2);font-display:swap}
 @font-face{font-family:Cairo;font-weight:700;src:url(../fonts/cairo-700.woff2);font-display:swap}
@@ -80,40 +79,6 @@ input[type=time]{min-height:44px;min-width:112px;padding:0 12px;border-radius:12
 .outline{width:100%;min-height:48px;margin-top:12px;border:1.5px solid var(--primary);border-radius:14px;color:var(--primary);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
 .status{margin-top:10px;font-size:14px}
 .note{flex:none;font-size:14px;line-height:1.8;color:var(--muted);padding:2px 6px 8px;display:grid;gap:8px}
-
-/* ===== القرآن ===== */
-.q-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:6px}
-.q-head p{font-size:14px;color:var(--muted)}
-#q-reader .q-head{padding:8px 16px 0}#q-reader .q-head>div{display:flex;align-items:baseline;gap:10px}#q-reader h1{font-size:22px;line-height:1.5}#q-reader .q-head :is(h1,p){white-space:nowrap}
-.chip{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--soft);color:var(--primary);font-weight:700;font-size:14px}
-.back{margin:6px 8px 0;min-height:44px;border-radius:12px;border:1px dashed var(--gold);font-size:14px}
-#q-scroll{outline-offset:-3px;padding:10px 8px 6px}
-.mushaf{min-height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:10px;font-family:Hafs,Scheherazade,serif;font-weight:400}
-.mushaf .line{white-space:nowrap;line-height:var(--row,1.9em);height:var(--row,1.9em)}
-.mushaf .fit{display:inline-block;transform-origin:right center}
-.mushaf .center{text-align:center}
-.mushaf .num{color:var(--primary)}
-.mushaf .surah{font:700 19px/1.5 Amiri,serif;text-align:center;background:var(--primary);color:var(--on-primary);border-radius:9px;padding:4px;margin:4px 0}
-.pager button{gap:8px}.pager button:disabled{opacity:.4;cursor:default}
-.pager{padding:6px 12px 8px}.pager .primary{flex:1.2}
-.pager .mark{flex:1.25;font-size:14px;color:var(--muted);gap:5px}
-.pager .mark svg{opacity:.3}
-.pager .mark[aria-pressed=true]{color:var(--primary);border-color:var(--primary);font-weight:700}
-.pager .mark[aria-pressed=true] svg{opacity:1;stroke-width:2.6}
-.q-error{text-align:center;padding:20px}.q-error .link{color:var(--primary)}
-.resume{background:var(--card);color:var(--card-ink);border-radius:22px;padding:16px 18px 10px}
-.resume p{font-size:14px;color:var(--card-muted)}.resume strong{font-size:18px}
-.track{height:7px;border-radius:7px;background:rgba(255,255,255,.16);margin:10px 0 8px;overflow:hidden}
-.track i{display:block;height:100%;border-radius:7px;background:#D8B467}
-.resume-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-.gold{min-height:44px;padding:0 18px;border-radius:13px;background:#D8B467;color:#0F1E26;font-weight:700}
-.tabs{margin:14px 0 6px}
-.item{width:100%;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 6px;text-align:start;border-bottom:1px solid var(--line)}
-.item-n{flex:none;width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-weight:700;font-size:14px}
-.item-text{flex:1}.item strong{display:block;font-size:16px;line-height:1.5}.item small{font-size:13px;color:var(--muted)}
-.item.here .item-n{background:var(--primary);color:var(--on-primary)}
-.item-side{flex:none;font-size:13px;color:var(--muted)}
-.item-side.full{width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:700;font-size:15px}
 
 /* ===== التنقل والتنبيهات ===== */
 nav{display:flex;border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}

@@ -1,5 +1,6 @@
 /* قسم القرآن: القراءة بالصفحات، حفظ الموضع، علامات الإتمام، وفهرس السور والأجزاء */
 "use strict";
+/* لا تغيّر المفتاح "ah.quran": فيه موضع القراءة والعلامات المحفوظة عند الناس من قبل */
 const Quran = (() => {
   const PAGES = PAGE_STARTS.length;
   const mem = { place: 1, placeTop: 0, page: 1, top: 0, done: [], tab: "surah", ...store.get("ah.quran", {}) };

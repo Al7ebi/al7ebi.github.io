@@ -77,7 +77,6 @@ const Content = (() => {
   }
 
   return {
-    quran: () => local("quran"),
     get: (kind, i) => kind === "ayah" ? ayah(i + 1) : hadith(i),
     count: async kind => kind === "ayah" ? AYAH_COUNT : (await local("hadith")).length,
   };

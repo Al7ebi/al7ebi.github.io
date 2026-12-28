@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>القرآن الكريم</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="المصحف كاملاً بأسطر مصحف المدينة، مع فهرس السور والأجزاء وحفظ موضع القراءة">
+<meta name="theme-color" content="#FAF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="القرآن الكريم">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <main id="view-quran" class="view">
+    <div class="view" id="q-reader">
+      <header class="q-head">
+        <div><h1 id="q-surah">القرآن الكريم</h1><p id="q-info"></p></div>
+        <button type="button" class="chip" id="q-open-index"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h10"/></svg>الفهرس</button>
+      </header>
+      <button type="button" class="back" id="q-back" hidden></button>
+      <div class="scroll" id="q-scroll" tabindex="0" aria-label="نص الصفحة">
+        <div class="mushaf" id="q-page"></div>
+        <p class="q-error" id="q-error" hidden>تعذّر تحميل المصحف. <button type="button" class="link" id="q-retry">إعادة المحاولة</button></p>
+      </div>
+      <div class="actions pager">
+        <button type="button" id="q-prev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>السابقة</button>
+        <button type="button" class="mark" id="q-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span id="q-num"></span></button>
+        <button type="button" class="primary" id="q-next"><span id="q-next-label">التالية</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="view" id="q-index" hidden>
+      <header class="q-head"><h1>الفهرس</h1><button type="button" class="chip" id="q-close-index">رجوع للقراءة</button></header>
+      <div class="scroll" id="q-index-scroll">
+        <div class="resume">
+          <p>موضع القراءة</p>
+          <strong id="q-place"></strong>
+          <div class="track"><i id="q-bar"></i></div>
+          <p id="q-count"></p>
+          <div class="resume-actions"><button type="button" class="gold" id="q-continue">متابعة القراءة</button><button type="button" class="link" id="q-reset"></button></div>
+        </div>
+        <div class="seg tabs" id="q-tabs" role="group" aria-label="عرض الفهرس"><button type="button" data-v="surah">السور</button><button type="button" data-v="juz">الأجزاء</button></div>
+        <div id="q-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-settings" class="view" hidden>
+    <header><h1>الإعدادات</h1></header>
+    <div class="scroll groups">
+      <section>
+        <h2>المظهر</h2>
+        <div class="seg" role="group" aria-label="المظهر" data-set="theme"><button type="button" data-v="light">فاتح</button><button type="button" data-v="dark">ليلي</button></div>
+        <div class="row gap"><span>حجم الخط</span>
+          <div class="step"><button type="button" id="font-down" aria-label="تصغير الخط">أ−</button><output id="font-name"></output><button type="button" class="big" id="font-up" aria-label="تكبير الخط">أ+</button></div>
+        </div>
+      </section>
+      <div class="note">
+        <p>الحجم الصغير والمتوسط يعرضان الصفحة بأسطر مصحف المدينة. الأحجام الأكبر توزّع الكلمات على أسطر أكثر.</p>
+        <p>موضع القراءة والعلامات محفوظة على هذا الجهاز.</p>
+      </div>
+    </div>
+  </main>
+
+  <nav aria-label="التنقل">
+    <button type="button" data-view="quran"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>القرآن</button>
+    <button type="button" data-view="settings"><svg class="" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>الإعدادات</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/quran-meta.js"></script>
+<script src="js/app.js"></script>
+<script src="js/quran.js"></script>
+<script>start();</script>
+</body>
+</html>
