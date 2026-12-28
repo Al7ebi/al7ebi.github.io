@@ -43,9 +43,9 @@ function go(view) {
   if (!$("view-quran").hidden) Quran.leave();
   for (const v of ["quran", "settings"]) $("view-" + v).hidden = v !== view;
   if (view === "quran") Quran.enter();
-  document.querySelectorAll("nav button").forEach(b => b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
 }
-document.querySelector("nav").onclick = e => { const b = e.target.closest("button"); if (b) go(b.dataset.view); };
+$("open-settings").onclick = () => go("settings");
+$("close-settings").onclick = () => go("quran");
 document.querySelectorAll("[data-set]").forEach(g => g.onclick = e => { const v = e.target.dataset.v; if (v) set(g.dataset.set, v); });
 $("font-down").onclick = () => set("font", Math.max(0, settings.font - 1));
 $("font-up").onclick = () => set("font", Math.min(FONTS.length - 1, settings.font + 1));

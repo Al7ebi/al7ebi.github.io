@@ -71,8 +71,11 @@ h2{font-size:15px;font-weight:700;margin-bottom:8px}
 .mushaf .num{color:var(--primary)}
 .mushaf .surah{font:700 19px/1.5 Amiri,serif;text-align:center;background:var(--primary);color:var(--on-primary);border-radius:9px;padding:4px;margin:4px 0}
 .pager button{gap:8px}.pager button:disabled{opacity:.4;cursor:default}
-.pager{padding:6px 12px 8px}.pager .primary{flex:1.2}
-.pager .mark{flex:1.25;font-size:14px;color:var(--muted);gap:5px}
+/* شريط واحد أسفل الشاشة: الإعدادات، السابقة، رقم الصفحة، التالية */
+.pager{padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:8px;background:var(--panel);border-top:1px solid var(--line)}
+.pager .round{flex:0 0 50px;color:var(--primary)}
+.pager .plain{border-color:transparent;color:var(--muted)}
+.pager .mark{flex:1;font-size:14px;color:var(--muted);gap:5px}
 .pager .mark svg{opacity:.3}
 .pager .mark[aria-pressed=true]{color:var(--primary);border-color:var(--primary);font-weight:700}
 .pager .mark[aria-pressed=true] svg{opacity:1;stroke-width:2.6}
@@ -91,13 +94,10 @@ h2{font-size:15px;font-weight:700;margin-bottom:8px}
 .item-side{flex:none;font-size:13px;color:var(--muted)}
 .item-side.full{width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:700;font-size:15px}
 
-/* ===== التنقل والتنبيهات ===== */
-nav{display:flex;border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--muted)}
-nav button[aria-current]{color:var(--primary);font-weight:700}
+/* ===== التنبيهات ===== */
 .toast{position:fixed;left:50%;z-index:9;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
-.toast{bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:9px 20px;border-radius:22px;font-size:14px;width:max-content;max-width:88vw;text-align:center}
+.toast{bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:9px 20px;border-radius:22px;font-size:14px;width:max-content;max-width:88vw;text-align:center}
 .show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:700px) and (min-height:760px){.app{height:min(100dvh,900px)}body{display:grid;align-items:center}.app{width:480px}}
-@media(max-width:350px){#q-info{display:none}.actions svg{display:none}}
+@media(max-width:350px){#q-info{display:none}.mark svg{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
