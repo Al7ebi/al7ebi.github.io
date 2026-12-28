@@ -35,6 +35,9 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 .se input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-size:16px;-webkit-appearance:none}.se input::placeholder{color:inherit;opacity:.85}
 .se input::-webkit-search-cancel-button{display:none}
 .se:focus-within,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--fo);outline-offset:3px}
+#mic{display:grid;place-items:center;width:44px;height:44px;margin-inline-end:-12px;border:0;border-radius:50%;background:none;flex:none}#mic svg{width:23px;height:23px}
+#mic[aria-pressed=true]{background:#e0245e;color:#fff;animation:mic 1.2s ease-in-out infinite}@keyframes mic{50%{box-shadow:0 0 0 7px #e0245e40}}@media(prefers-reduced-motion:reduce){#mic{animation:none!important}}
+#say{font-size:15px;line-height:1.5;margin:-8px 4px 14px}[data-th=sadu] #say{margin:8px auto 0}
 .d,.op,.dt,.su,#chips,#feat,.bar{display:none}
 .gd{display:grid}.a{display:block}.a b{font-weight:inherit;display:block}
 .none{padding:26px;text-align:center;font-size:17px}
@@ -142,7 +145,8 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 <header>
 <div class="top"><div><p class="dt" id="dt"></p><h1>تطبيقات الحبي</h1><p class="su">حيّاك، اختر وابدأ</p></div>
 <button id="look" type="button" aria-label="تغيير المظهر" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3.200C20.700 7 16.800 3 12 3z"/><g fill="currentColor" stroke="none"><circle cx="7.500" cy="12" r="1.400"/><circle cx="9.500" cy="7.800" r="1.400"/><circle cx="14.300" cy="7.300" r="1.400"/><circle cx="17.400" cy="11" r="1.400"/></g></svg></button></div>
-<label class="se"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="ابحث عن تطبيق" aria-label="ابحث عن تطبيق" autocomplete="off"></label>
+<label class="se"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="ابحث عن تطبيق" aria-label="ابحث عن تطبيق" autocomplete="off"><button id="mic" type="button" aria-label="البحث بالصوت" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></label>
+<p id="say" role="status" hidden></p>
 </header>
 <div class="bar"></div>
 <div id="chips" role="group" aria-label="الأقسام"></div>
@@ -165,12 +169,14 @@ const FEATURE='quran/';
 const DESC={'quran/':'المصحف كاملاً، ويحفظ موضع قراءتك','ayah-hadith/':'آيات وأحاديث','soft-blobs-2/':'ادمج الأرقام المتساوية','number-hunt/':'اضغط الأرقام بالترتيب قبل الوقت','wamda/':'المس الضوء قبل أن ينطفئ','alwan/':'تلوين بالأرقام','yaref/':'أسئلة للجَمعات','lammah/':'ألغاز ذكاء بثلاثة مستويات','lawn/':'لوّن خانة لكل يوم من سنتك','multiplication/':'تعلّم وتدرّب واختبر نفسك','jadwali/':'جدول الحصص الأسبوعي','https://m.al7ebii.chatgpt.site/':'سبورة للشرح في الفصل','place-value/':'آحاد وعشرات ومئات'};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const url=p=>/^(https?:|data:|\/)/.test(p)?p:'/'+p,sec=x=>x.section||'استمتع';
-const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim();
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[؟?!.,،]/g,'').toLowerCase().trim();
 let list=[],only='',shown='',page='';
+// كل كلمة مكتوبة لازم توجد في الاسم أو الوصف أو القسم
+const hit=(x,q)=>{const t=norm(x.name+' '+(x.desc||DESC[x.path]||'')+' '+sec(x));return norm(q).split(/\s+/).every(w=>t.includes(w))};
 function draw(){
-  const q=norm($('q').value),cat=th==='store'?only:'',free=!q&&!cat,names=[...new Set([...SECTIONS,...list.map(sec)])];
+  const q=$('q').value,has=!!norm(q),cat=th==='store'?only:'',free=!has&&!cat,names=[...new Set([...SECTIONS,...list.map(sec)])];
   const box=$('g');box.textContent='';
-  const groups=names.map(s=>[s,list.filter(x=>sec(x)===s&&(!q||norm(x.name+' '+(x.desc||DESC[x.path]||'')+' '+s).includes(q)))]).filter(([s,m])=>(!cat||s===cat)&&(m.length||free));
+  const groups=names.map(s=>[s,list.filter(x=>sec(x)===s&&hit(x,q))]).filter(([s,m])=>(!cat||s===cat)&&(m.length||free));
   // زجاج الفجر: قسم فيه تطبيق واحد يجلس بجانب قسم فيه اثنان
   let pairs=free?Math.min(groups.filter(g=>g[1].length===1).length,groups.filter(g=>g[1].length===2).length):0,one=pairs,two=pairs;
   for(const [s,m] of groups){
@@ -184,7 +190,16 @@ function draw(){
   const f=list.find(x=>x.path===FEATURE),F=$('feat');F.hidden=!f||!free;
   if(f){F.textContent='';F.href=url(f.path);const i=new Image;i.src=url(f.icon);i.alt='';F.append(i,el('h2','',f.name),el('p','',f.desc||DESC[f.path]||''),el('i','','افتح الآن'))}
 }
-$('q').oninput=draw;
+$('q').oninput=()=>{say('');draw()};
+// البحث بالصوت: يظهر الزر فقط في المتصفح الذي يدعمه
+const say=t=>{$('say').textContent=t;$('say').hidden=!t},SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+if(SR){$('mic').hidden=false;$('mic').onclick=e=>{e.preventDefault();if(rec){rec.stop();return}
+  const m=rec=new SR;let got=false,bad='';m.lang='ar-SA';m.maxAlternatives=5;m.interimResults=false;
+  const end=()=>{if(rec!==m)return;rec=null;$('mic').setAttribute('aria-pressed','false');if(!got)say(bad||'ما سمعتك. اضغط المايك وقل اسم التطبيق.')};
+  m.onresult=v=>{got=true;const a=[...v.results[0]].map(o=>o.transcript.trim()),cut=t=>t.replace(/^(افتح|شغل|شغّل|ابحث|دور|ابي|أبي|ابغى|أبغى|اريد|أريد)\s+(لي\s+)?(عن\s+|على\s+)?/,'').replace(/^(تطبيق|لعبة|لعبه|برنامج)\s+/,'');
+    const c=[...a,...a.map(cut)],best=c.find(t=>norm(t)&&list.some(x=>hit(x,t)))||cut(a[0]||'');$('q').value=best;only='';say('');draw()};
+  m.onerror=v=>{bad={'not-allowed':'المايك غير مسموح. اسمح به لهذا الموقع من إعدادات المتصفح.','service-not-allowed':'البحث بالصوت غير متاح هنا. افتح الموقع من المتصفح نفسه، أو اكتب الاسم.','audio-capture':'ما لقيت مايك في جهازك.',network:'البحث بالصوت يحتاج إنترنت.'}[v.error]||''};
+  m.onend=end;try{m.start();$('mic').setAttribute('aria-pressed','true');say('أسمعك… قل اسم التطبيق')}catch{bad='تعذّر تشغيل المايك. جرّب مرة ثانية.';end()}}}
 // القائمة تُطلب من الخادم دائماً، ولا يُعاد رسمها إلا إذا تغيّرت
 const load=async()=>{try{const t=await(await fetch('/games.json',{cache:'no-cache'})).text();if(t===shown)return;list=JSON.parse(t);shown=t;draw()}catch{}};
 // عند الرجوع للتطبيق: حدّث القائمة، وإذا تغيّرت الصفحة نفسها أعد تحميلها
