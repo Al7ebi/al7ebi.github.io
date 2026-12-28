@@ -1,37 +1,50 @@
 [
  {
+  "name": "آية وحديث",
+  "path": "ayah-hadith/",
+  "icon": "ayah-hadith/icons/maskable-512.png",
+  "section": "دينية"
+ },
+ {
   "name": "كتل لينة",
   "path": "soft-blobs-2/",
-  "icon": "soft-blobs-2/icon-512.png"
+  "icon": "soft-blobs-2/icon-512.png",
+  "section": "استمتع"
  },
  {
   "name": "صيد الأرقام",
   "path": "number-hunt/",
-  "icon": "number-hunt/icon-512.png"
+  "icon": "number-hunt/icon-512.png",
+  "section": "استمتع"
  },
  {
   "name": "ومضة",
   "path": "wamda/",
-  "icon": "wamda/icon-512.png"
+  "icon": "wamda/icon-512.png",
+  "section": "استمتع"
  },
  {
   "name": "ألوان وأرقام",
   "path": "alwan/",
-  "icon": "alwan/icon-512.png"
+  "icon": "alwan/icon-512.png",
+  "section": "استمتع"
  },
  {
   "name": "مين يعرف؟",
   "path": "yaref/",
-  "icon": "yaref/icon-512.png"
+  "icon": "yaref/icon-512.png",
+  "section": "استمتع"
  },
  {
   "name": "لمّاح",
   "path": "lammah/",
-  "icon": "lammah/icon-512.png"
+  "icon": "lammah/icon-512.png",
+  "section": "استمتع"
  },
  {
   "name": "لون يومك",
   "path": "lawn/",
-  "icon": "lawn/icon-512.png"
+  "icon": "lawn/icon-512.png",
+  "section": "استمتع"
  }
 ]

@@ -1,1 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>آية وحديث</title>
+<meta name="claude:search" content="تطبيق عربي هادئ يعرض آية من القرآن الكريم أو حديثاً من صحيح البخاري كل يوم، مع التاريخ الهجري والميلادي. وفيه المصحف كاملاً بالصفحات مع فهرس للسور والأجزاء وحفظ موضع القراءة وعلامات للصفحات المقروءة. فيه نسخ ومشاركة، ووضع فاتح وليلي، وتحكم بحجم الخط، وتذكير يومي بنغمة. Daily Quran verse and hadith app in Arabic.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="آية من القرآن الكريم أو حديث من صحيح البخاري كل يوم">
+<meta name="theme-color" content="#FAF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="آية وحديث">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
 
+  <main id="view-today" class="view">
+    <header><h1>آية وحديث</h1></header>
+    <div class="seg" id="kind" role="group" aria-label="نوع المحتوى">
+      <button type="button" data-v="ayah">آية</button><button type="button" data-v="hadith">حديث</button>
+    </div>
+    <div class="scroll">
+      <article class="card" id="card" aria-live="polite">
+        <svg class="orn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".35" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>
+        <div class="date" id="date"><b id="d-day"></b><div><strong id="d-hijri"></strong><span id="d-greg"></span></div></div>
+        <div class="body">
+          <p class="lead" id="lead"></p>
+          <p class="text" id="text"></p>
+          <button type="button" class="link" id="retry" hidden>إعادة المحاولة</button>
+        </div>
+        <footer>
+          <p class="source" id="source"></p>
+          <button type="button" class="link" id="more" hidden></button>
+        </footer>
+      </article>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="new"><svg class="" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/></svg><span id="new-label"></span></button>
+      <button type="button" id="copy"><svg class="" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg>نسخ</button>
+      <button type="button" id="share"><svg class="" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>مشاركة</button>
+    </div>
+  </main>
+
+  <main id="view-quran" class="view" hidden>
+    <div class="view" id="q-reader">
+      <header class="q-head">
+        <div><h1 id="q-surah">القرآن الكريم</h1><p id="q-info"></p></div>
+        <button type="button" class="chip" id="q-open-index"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h10"/></svg>الفهرس</button>
+      </header>
+      <button type="button" class="back" id="q-back" hidden></button>
+      <div class="scroll" id="q-scroll" tabindex="0" aria-label="نص الصفحة">
+        <div class="mushaf" id="q-page"></div>
+        <p class="q-error" id="q-error" hidden>تعذّر تحميل المصحف. <button type="button" class="link" id="q-retry">إعادة المحاولة</button></p>
+      </div>
+      <div class="actions pager">
+        <button type="button" id="q-prev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>السابقة</button>
+        <button type="button" class="mark" id="q-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span id="q-num"></span></button>
+        <button type="button" class="primary" id="q-next"><span id="q-next-label">التالية</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="view" id="q-index" hidden>
+      <header class="q-head"><h1>الفهرس</h1><button type="button" class="chip" id="q-close-index">رجوع للقراءة</button></header>
+      <div class="scroll" id="q-index-scroll">
+        <div class="resume">
+          <p>موضع القراءة</p>
+          <strong id="q-place"></strong>
+          <div class="track"><i id="q-bar"></i></div>
+          <p id="q-count"></p>
+          <div class="resume-actions"><button type="button" class="gold" id="q-continue">متابعة القراءة</button><button type="button" class="link" id="q-reset"></button></div>
+        </div>
+        <div class="seg tabs" id="q-tabs" role="group" aria-label="عرض الفهرس"><button type="button" data-v="surah">السور</button><button type="button" data-v="juz">الأجزاء</button></div>
+        <div id="q-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-settings" class="view" hidden>
+    <header><h1>الإعدادات</h1></header>
+    <div class="scroll groups">
+      <section>
+        <h2>المحتوى اليومي</h2>
+        <div class="seg" role="group" aria-label="المحتوى اليومي" data-set="content"><button type="button" data-v="ayah">آية فقط</button><button type="button" data-v="hadith">حديث فقط</button><button type="button" data-v="both">بالتناوب</button></div>
+      </section>
+      <section>
+        <h2>المظهر</h2>
+        <div class="seg" role="group" aria-label="المظهر" data-set="theme"><button type="button" data-v="light">فاتح</button><button type="button" data-v="dark">ليلي</button></div>
+        <div class="row gap"><span>حجم خط النصوص</span>
+          <div class="step"><button type="button" id="font-down" aria-label="تصغير الخط">أ−</button><output id="font-name"></output><button type="button" class="big" id="font-up" aria-label="تكبير الخط">أ+</button></div>
+        </div>
+        <div class="row"><span id="l-showDate">إظهار التاريخ في البطاقة</span><button type="button" class="switch" role="switch" id="showDate" aria-labelledby="l-showDate"></button></div>
+      </section>
+      <section>
+        <h2>التذكير اليومي</h2>
+        <div class="row"><span id="l-notify">الإشعارات</span><button type="button" class="switch" role="switch" id="notify" aria-labelledby="l-notify"></button></div>
+        <div class="row"><label for="time">وقت الإشعار</label><input type="time" id="time" required></div>
+        <div class="row"><span id="l-sound">صوت الإشعار</span><button type="button" class="switch" role="switch" id="sound" aria-labelledby="l-sound"></button></div>
+        <div class="seg" role="group" aria-label="نغمة الإشعار" data-set="tone"><button type="button" data-v="calm">نغمة هادئة</button><button type="button" data-v="chime">رنين خفيف</button><button type="button" data-v="silent">صامت</button></div>
+        <button type="button" class="outline" id="test"><svg class="" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/></svg>تجربة الإشعار</button>
+        <p class="status" id="status" role="status" hidden></p>
+      </section>
+      <div class="note">
+        <p>يصلك التذكير في وقته ما دام التطبيق مفتوحاً. المتصفح لا يسمح بجدولة الإشعارات والتطبيق مغلق.</p>
+        <p>على الآيفون، ثبّت التطبيق على الشاشة الرئيسية أولاً: زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p>
+      </div>
+    </div>
+  </main>
+
+  <nav aria-label="التنقل">
+    <button type="button" data-view="today"><svg class="" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1 1M17.400 17.400l1 1M18.400 5.600l-1 1M6.600 17.400l-1 1"/></svg>اليوم</button>
+    <button type="button" data-view="quran"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>القرآن</button>
+    <button type="button" data-view="settings"><svg class="" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>الإعدادات</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="banner" id="banner" role="alert"><strong></strong><p></p></div>
+<script src="js/content.js"></script>
+<script src="js/quran-meta.js"></script>
+<script src="js/notify.js"></script>
+<script src="js/app.js"></script>
+<script src="js/quran.js"></script>
+<script>start();</script>
+</body>
+</html>
