@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06101f">
+  <title>عباقرة الأرقام — رياضيات الصف الخامس</title>
+  <meta name="description" content="لعبة مسابقات صفّية للرياضيات للصف الخامس بين الفرق: لوحة أرقام، مؤقت، مساعدات، خمسة أنماط لعب، واختبار ورقي قابل للطباعة.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+<meta property="og:type" content="website">
+  <meta property="og:image" content="https://al7ebi.github.io/math5/icon-512.png">
+		<meta property="og:title" content="عباقرة الأرقام — رياضيات الصف الخامس">
+		<meta property="og:description" content="لعبة مسابقات صفّية للرياضيات للصف الخامس بين الفرق: لوحة أرقام، مؤقت، مساعدات، خمسة أنماط لعب، واختبار ورقي قابل للطباعة.">
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content="عباقرة الأرقام — رياضيات الصف الخامس">
+		<meta name="twitter:description" content="لعبة مسابقات صفّية للرياضيات للصف الخامس بين الفرق: لوحة أرقام، مؤقت، مساعدات، خمسة أنماط لعب، واختبار ورقي قابل للطباعة."></head>
+<body>
+  <main id="stage">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <nav id="topbar"></nav>
+    <div id="screen"></div>
+    <div id="modal"></div>
+    <div id="layer"></div>
+    <div id="footer"></div>
+  </main>
+  <div id="print"></div>
+  <script type="module">
+    import { boot } from './js/app.js';
+    boot();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  </script>
+</body>
+</html>
