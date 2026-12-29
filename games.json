@@ -66,6 +66,13 @@
   "section": "تعليم"
  },
  {
+  "name": "جدولي الجديد",
+  "path": "jadwali-app/",
+  "icon": "jadwali-app/icon-512.png",
+  "section": "تعليم",
+  "desc": "حصصك وتنبيهاتها بـ36 ثيمًا"
+ },
+ {
   "name": "السبورة الرقمية",
   "path": "https://m.al7ebii.chatgpt.site/",
   "icon": "/assets/hub/board-512.png",
