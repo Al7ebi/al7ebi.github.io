@@ -61,6 +61,13 @@
   "desc": "كم باقي على المناسبات والراتب والصلاة"
  },
  {
+  "name": "منظّم حياتي",
+  "path": "hayati/",
+  "icon": "hayati/icon-512.png",
+  "section": "مهام",
+  "desc": "جدول يومك وعاداتك وتحدي 40 يوم والتقويم"
+ },
+ {
   "name": "جدول الضرب",
   "path": "multiplication/",
   "icon": "multiplication/icon-512.png",

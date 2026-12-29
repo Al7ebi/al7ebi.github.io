@@ -1,0 +1,33 @@
+{
+ "id": "./",
+ "name": "منظّم حياتي",
+ "short_name": "منظّم حياتي",
+ "description": "جدول يومك وعاداتك وتحدي 40 يوم وتقويمك في مكان واحد",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf5f2",
+ "theme_color": "#8a3f4f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
