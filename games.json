@@ -54,6 +54,13 @@
   "section": "مهام"
  },
  {
+  "name": "عدّاد المواعيد",
+  "path": "mawaeed/",
+  "icon": "mawaeed/icon-512.png",
+  "section": "مهام",
+  "desc": "كم باقي على المناسبات والراتب والصلاة"
+ },
+ {
   "name": "جدول الضرب",
   "path": "multiplication/",
   "icon": "multiplication/icon-512.png",
