@@ -1,5 +1,5 @@
 // الشبكة أولاً حتى يوصل كل تحديث، والنسخة المحفوظة بدون نت. يلمس ذاكرته فقط (mwd-).
-const C='mwd-1',FILES=['./','manifest.webmanifest','icon-192.png'];
+const C='mwd-2',FILES=['./','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(FILES.map(u=>c.add(new Request(u,{cache:'reload'}))))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('mwd-')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
