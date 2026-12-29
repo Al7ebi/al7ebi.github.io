@@ -165,7 +165,7 @@ const SECTIONS=['دينية','استمتع','تعليم','مهام'];
 // البطاقة الكبيرة في واجهة «المتجر»
 const FEATURE='quran/';
 // وصف قصير لكل تطبيق. إذا كُتب desc في games.json يُستخدم بدلاً منه
-const DESC={'quran/':'المصحف كاملاً، ويحفظ موضع قراءتك','ayah-hadith/':'آيات وأحاديث','soft-blobs-2/':'ادمج الأرقام المتساوية','number-hunt/':'اضغط الأرقام بالترتيب قبل الوقت','wamda/':'المس الضوء قبل أن ينطفئ','alwan/':'تلوين بالأرقام','yaref/':'أسئلة للجَمعات','lammah/':'ألغاز ذكاء بثلاثة مستويات','lawn/':'لوّن خانة لكل يوم من سنتك','multiplication/':'تعلّم وتدرّب واختبر نفسك','jadwali/':'جدول الحصص الأسبوعي','https://m.al7ebii.chatgpt.site/':'سبورة للشرح في الفصل','place-value/':'آحاد وعشرات ومئات'};
+const DESC={'quran/':'المصحف كاملاً، ويحفظ موضع قراءتك','ayah-hadith/':'آيات وأحاديث','soft-blobs-2/':'ادمج الأرقام المتساوية','number-hunt/':'اضغط الأرقام بالترتيب قبل الوقت','wamda/':'المس الضوء قبل أن ينطفئ','alwan/':'تلوين بالأرقام','yaref/':'أسئلة للجَمعات','lammah/':'ألغاز ذكاء بثلاثة مستويات','lawn/':'لوّن خانة لكل يوم من سنتك','multiplication/':'تعلّم وتدرّب واختبر نفسك','jadwali-app/':'جدول الحصص الأسبوعي','https://m.al7ebii.chatgpt.site/':'سبورة للشرح في الفصل','place-value/':'آحاد وعشرات ومئات'};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const url=p=>/^(https?:|data:|\/)/.test(p)?p:'/'+p,sec=x=>x.section||'استمتع';
 const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[؟?!.,،]/g,'').toLowerCase().trim();
