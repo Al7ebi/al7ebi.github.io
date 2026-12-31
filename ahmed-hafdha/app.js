@@ -269,19 +269,33 @@ const au=$('audio');let rec=Math.min(store.get('rec',0),RECITERS.length-1),tr=st
 const src=()=>`https://download.quranicaudio.com/quran/${RECITERS[rec][1]}/${String(tr+1).padStart(3,'0')}.mp3`;
 const mm=s=>isFinite(s)?ar(Math.floor(s/60))+':'+ar(String(Math.floor(s%60)).padStart(2,'0')):'--:--';
 function drawListen(){$('l-rec').value=rec;$('l-list').innerHTML=SURAHS.map((x,i)=>`<li><button data-tr="${i}"${i===tr&&live?' aria-current="true"':''}><i>${ar(i+1)}</i><span><b>${x[0]}</b></span><small>${i===tr&&live?'الآن':'استمع'}</small></button></li>`).join('')}
-function play(i){tr=i;live=true;store.set('track',tr);au.src=src();$('player').hidden=false;$('pl-err').hidden=true;$('pl-t').textContent='سورة '+SURAHS[tr][0];$('pl-r').textContent=RECITERS[rec][0];$('pl-out').href=src();au.play().catch(()=>{});drawListen();
+let card=false; // تشغيل من بطاقة البقرة: يكمل من حيث توقف ويقف عند نهايتها
+const posK=()=>'bq'+rec;
+function play(i,fromCard=false){if(playing)stopAy();if(card&&live)keepPos();card=fromCard;tr=i;live=true;document.body.classList.toggle('bq-on',card);store.set('track',tr);au.src=src();$('player').hidden=false;$('pl-err').hidden=true;$('pl-t').textContent='سورة '+SURAHS[tr][0];$('pl-r').textContent=RECITERS[rec][0];$('pl-out').href=src();if(card){const at=store.get(posK(),0);if(at>5)au.addEventListener('loadedmetadata',()=>{if(card&&at<au.duration-10)au.currentTime=at},{once:true})}au.play().catch(()=>{});drawListen();drawBq();
   if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SURAHS[tr][0],artist:RECITERS[rec][0],album:sig('d')})}
-au.onerror=()=>{if(live)$('pl-err').hidden=false};au.onended=()=>tr<113&&play(tr+1);
-au.onplay=au.onpause=()=>{$('pl-pp').textContent=au.paused?'تشغيل':'إيقاف'};
-au.ontimeupdate=()=>{$('pl-time').textContent=mm(au.currentTime)+' / '+mm(au.duration);if(au.duration)$('pl-seek').value=au.currentTime/au.duration*1000};
+let posT=0;function keepPos(){if(card&&live&&au.currentTime>5)store.set(posK(),Math.floor(au.currentTime))}
+au.onerror=()=>{if(!live)return;if(card){keepPos();live=false;card=false;document.body.classList.remove('bq-on');$('player').hidden=true;drawBq();toast(framed?'التلاوة تعمل في الموقع المنشور':'تعذّر تشغيل التلاوة، تحقّق من الاتصال')}else $('pl-err').hidden=false};
+au.onended=()=>{if(card){store.set(posK(),0);$('pl-x').onclick()}else if(tr<113)play(tr+1)};
+/* بطاقة سورة البقرة في الرئيسية */
+function drawBq(){const on=card&&live,run=on&&!au.paused,at=on&&au.currentTime?au.currentTime:store.get(posK(),0);$('bq-t').textContent=run?'إيقاف مؤقت':at>5?'أكمل الاستماع':'استمع لسورة البقرة';$('bq-go').classList.toggle('on',run);$('bq-rec').value=rec;
+  $('bq-s').textContent=on&&au.duration?mm2(au.currentTime)+' من '+mm2(au.duration):at>5?'توقفت عند '+mm2(at):'';$('bq-bar').hidden=!(on&&au.duration);if(on&&au.duration&&document.activeElement!==$('bq-seek'))$('bq-seek').value=au.currentTime/au.duration*1000;$('bq-zero').hidden=!(at>5)}
+const mm2=x=>{x=Math.floor(x);const h=Math.floor(x/3600),z=n=>ar(String(n).padStart(2,'0'));return(h?ar(h)+':':'')+z(Math.floor(x/60)%60)+':'+z(x%60)};
+$('bq-go').onclick=()=>{if(card&&live)au.paused?au.play().catch(()=>{}):au.pause();else play(1,true)};
+$('bq-zero').onclick=()=>{store.set(posK(),0);if(card&&live)au.currentTime=0;drawBq()};
+$('bq-seek').onchange=e=>{if(card&&au.duration)au.currentTime=e.target.value/1000*au.duration;e.target.blur()};
+addEventListener('pagehide',()=>keepPos());document.addEventListener('visibilitychange',()=>keepPos());
+if('mediaSession'in navigator){const h=(k,f)=>{try{navigator.mediaSession.setActionHandler(k,f)}catch{}};h('play',()=>playing?ya.play():au.play());h('pause',()=>playing?ya.pause():au.pause());
+  h('seekbackward',()=>{if(!playing)au.currentTime=Math.max(0,au.currentTime-15)});h('seekforward',()=>{if(!playing)au.currentTime+=15})}
+au.onplay=au.onpause=()=>{keepPos();drawBq();$('pl-pp').textContent=au.paused?'تشغيل':'إيقاف'};
+au.ontimeupdate=()=>{if(card&&Date.now()-posT>1000){posT=Date.now();drawBq();if(posT%5000<1000)keepPos()}$('pl-time').textContent=mm(au.currentTime)+' / '+mm(au.duration);if(au.duration)$('pl-seek').value=au.currentTime/au.duration*1000};
 $('pl-seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
-$('pl-pp').onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();$('pl-n').onclick=()=>tr<113&&play(tr+1);$('pl-p').onclick=()=>tr&&play(tr-1);$('pl-x').onclick=()=>{live=false;au.pause();au.removeAttribute('src');$('player').hidden=true;drawListen()};
+$('pl-pp').onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();$('pl-n').onclick=()=>tr<113&&play(tr+1);$('pl-p').onclick=()=>tr&&play(tr-1);$('pl-x').onclick=()=>{if(au.duration&&!au.ended)keepPos();live=false;card=false;document.body.classList.remove('bq-on');au.pause();au.removeAttribute('src');$('player').hidden=true;drawListen();drawBq()};
 
 /* ---------- التنقل ---------- */
 const GROUP={home:'home',quran:'quran',khatma:'quran',listen:'quran',adhkar:'adhkar',tasbih:'adhkar',prayer:'prayer',dua:'dua'};
 function route(){
   const h=location.hash.slice(1),m=h.match(/^page-(\d+)(?:-(\d+))?$/),v=m?'quran':GROUP[h]?h:'home';
-  if(!m)fromKh=false;closeReader();for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+(v==='tasbih'?'adhkar':v);
+  if(!m)fromKh=false;closeReader();for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+(v==='tasbih'?'adhkar':v);document.body.classList.toggle('at-home',v==='home');if(v==='home')drawBq();
   for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+GROUP[v]);
   for(const n of document.querySelectorAll('.sub'))for(const a of n.children)a.toggleAttribute('aria-current',a.hash==='#'+v);
   if(v==='quran'){drawIndex();if(m)return openPage(+m[1],m[2]&&m[2]+':1')}
@@ -336,9 +350,9 @@ $('reader').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.change
 addEventListener('keydown',e=>{if($('reader').hidden||e.target.matches('input,select'))return;if(document.querySelector('dialog[open]'))return;if(e.key==='ArrowLeft')fwd();if(e.key==='ArrowRight')bwd()});
 $('k-go').onclick=()=>{const w=wird();if(!w.rest){done=new Set;kh={done:[],days:kh.days,start:kd(),count:kh.count+1};saveKh();return drawKhatma()}let p=w.todo[0];if(!p)for(p=1;done.has(p);)p++;fromKh=true;location.hash='page-'+p};
 $('k-reset').onclick=()=>{$('k-sure').hidden=false};$('k-no').onclick=()=>{$('k-sure').hidden=true};$('k-yes').onclick=()=>{done=new Set;kh={done:[],days:kh.days,start:kd(),count:kh.count};saveKh();$('k-sure').hidden=true;drawKhatma()};
-$('l-rec').innerHTML=RECITERS.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');$('l-rec').onchange=e=>{rec=+e.target.value;store.set('rec',rec);if(live)play(tr)};
+$('l-rec').innerHTML=RECITERS.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');const setRec=v=>{keepPos();rec=+v;store.set('rec',rec);if(live){const c=card;card=false;play(tr,c)}drawBq()};$('l-rec').onchange=e=>setRec(e.target.value);$('bq-rec').innerHTML=$('l-rec').innerHTML;$('bq-rec').onchange=e=>setRec(e.target.value);
 $('share').hidden=framed;$('share').onclick=()=>{const u=location.href.split('#')[0];navigator.share?navigator.share({title:document.title,text:sig('d')+'\nلا تنسهما من دعائك',url:u}).catch(()=>{}):copy(u)};
-drawHomeDua();drawPrayer();route();showOn();setInterval(drawPrayer,2e4);setInterval(drawTimer,1000);
+drawBq();drawHomeDua();drawPrayer();route();showOn();setInterval(drawPrayer,2e4);setInterval(drawTimer,1000);
 
 /* التثبيت كتطبيق والعمل بلا إنترنت (في النسخة المنشورة فقط) */
 if(!framed&&'serviceWorker'in navigator&&document.querySelector('link[rel=manifest]')){
