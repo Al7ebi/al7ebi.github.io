@@ -212,7 +212,7 @@ function drawTools(){$('tl-r').value=page;$('tl-n').textContent=`${ar(page)} م�
 
 /* التلاوة في القراءة هي ملف السورة نفسه: التوقيت من mp3quran.net يحدد الآية فتُظلَّل وتُقلَّب الصفحة */
 let playing=null;
-function playAy(k){const[a,b]=k.split(':').map(Number);sel=null;play(a-1,live&&tr===a-1?card:0,b);const r=rowOf(k);if(r[2]!==page)openPage(r[2]);else paintPage();if(!$('tools').hidden)drawTools()}
+function playAy(k){const[a,b]=k.split(':').map(Number);sel=null;play(a-1,a===2||a===18&&!$('kahf').hidden?a:0,b);const r=rowOf(k);if(r[2]!==page)openPage(r[2]);else paintPage();if(!$('tools').hidden)drawTools()}
 function playUi(){const on=live&&!au.paused;$('r-play').setAttribute('aria-label',on?'أوقف التلاوة':'استمع لهذه الصفحة');$('r-play').classList.toggle('on',on)}
 function track(){if(!live||pend||!tm)return;const ms=au.currentTime*1000+80;let a=1;for(const r of tm){if(r[1]>ms)break;a=Math.max(1,r[0])}
   const k=tr+1+':'+a,was=playing;if(k===was)return;playing=k;if($('reader').hidden||!QD)return;const p=rowOf(k)[2];
