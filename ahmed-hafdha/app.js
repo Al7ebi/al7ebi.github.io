@@ -172,7 +172,7 @@ async function drawPage(ay){
   try{const[{e,set},b]=await Promise.all([getEngine(),rawPage(n)]);
     if(n<3)await(opening||(opening=inflate('mushaf/opening-frames.bin').then(b=>set.add(b)).catch(x=>{opening=null;throw x})));
     if(no!==drawNo)return;
-    if(shown)shown.free();shown=e.loadPage(b);shown.ay=ay;el.className='orig';el.style.cssText='';
+    if(shown)shown.free();shown=e.loadPage(b);shown.ay=ay;el.className='orig';document.body.classList.add('orig-on');el.style.cssText='';
     el.innerHTML=`<canvas id="pg" role="img" aria-label="صفحة ${ar(n)} من المصحف، سورة ${SURAHS[pages[n][0][0]-1][0]}، من الآية ${ar(pages[n][0][1])} إلى الآية ${ar(pages[n].at(-1)[1])}"></canvas>`;paintPage(set);
     for(const k of[n+1,n-1])if(k>0&&k<605)rawPage(k).catch(()=>{})}
   catch(x){if(no===drawNo)await drawLines(ay)}}

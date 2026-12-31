@@ -1,5 +1,5 @@
 /* يحفظ المكتبة للعمل بلا إنترنت، ويجلب الجديد عند الاتصال. تقدّم الزائر محفوظ في المتصفح ولا يُمس. */
-const V='ahlib-c5c8d476fc',FILES=["./", "adhan.js", "app.js", "data.js", "fonts/amiri-700.woff2", "fonts/amiri.woff2", "fonts/hafs.ttf", "fonts/plex-400.woff2", "fonts/plex-600.woff2", "fonts/ruqaa.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask.png", "index.html", "lines.json", "manifest.json", "quran.json", "qvp.js", "qvp.wasm"];
+const V='ahlib-508b31ea6c',FILES=["./", "adhan.js", "app.js", "data.js", "fonts/amiri-700.woff2", "fonts/amiri.woff2", "fonts/hafs.ttf", "fonts/plex-400.woff2", "fonts/plex-600.woff2", "fonts/ruqaa.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask.png", "index.html", "lines.json", "manifest.json", "quran.json", "qvp.js", "qvp.wasm"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ahlib-')&&x!==V&&x!=='ahlib-mushaf-1').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
