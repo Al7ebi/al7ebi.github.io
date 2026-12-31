@@ -7,13 +7,6 @@
   "sw": true
  },
  {
-  "name": "آية وحديث",
-  "path": "ayah-hadith/",
-  "icon": "ayah-hadith/icons/maskable-512.png",
-  "section": "دينية",
-  "sw": true
- },
- {
   "name": "مكتبة أحمد وحفظاء",
   "path": "ahmed-hafdha/",
   "icon": "ahmed-hafdha/icon-mask.png",
