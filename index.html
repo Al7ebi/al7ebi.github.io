@@ -27,8 +27,8 @@ h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input{font:inher
 img{display:block}
 main{max-width:920px;margin:auto;padding-bottom:max(36px,env(safe-area-inset-bottom))}
 header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14px))}
-#look{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:15px;flex:none}
-#look svg{width:25px;height:25px}
+:is(#look,#shr){display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:15px;flex:none}
+:is(#look,#shr) svg{width:25px;height:25px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .se{display:flex;align-items:center;gap:10px}.se svg{width:20px;height:20px;flex:none}
 .se input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-size:16px;-webkit-appearance:none}.se input::placeholder{color:inherit;opacity:.85}
@@ -55,7 +55,7 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 [data-th=dawn] main{padding-inline:18px}
 [data-th=dawn] .dt{display:block;font-size:16px;font-weight:500}
 [data-th=dawn] h1{font-size:clamp(31px,9vw,44px);font-weight:600;line-height:1.3}
-[data-th=dawn] :is(.se,#ins,section,#look){background:linear-gradient(145deg,#ffffff38,#3a145c38);border:1px solid #ffffff6b;box-shadow:inset 0 1px 0 #ffffff73,0 16px 34px -20px #2a0f4d99}
+[data-th=dawn] :is(.se,#ins,section,:is(#look,#shr)){background:linear-gradient(145deg,#ffffff38,#3a145c38);border:1px solid #ffffff6b;box-shadow:inset 0 1px 0 #ffffff73,0 16px 34px -20px #2a0f4d99}
 [data-th=dawn] .se{height:52px;border-radius:99px;padding:0 18px;margin:18px 0}
 [data-th=dawn] #g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:14px}
 [data-th=dawn] section{grid-column:span 6;border-radius:30px;padding:15px 12px 18px}
@@ -73,7 +73,7 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 [data-th=store] body{font-family:Plex,system-ui,sans-serif;color:#10131a}
 [data-th=store] main{padding-inline:20px}
 [data-th=store] h1{font-size:clamp(28px,8vw,38px);font-weight:700;line-height:1.3}
-[data-th=store] #look{background:#eaf0ff;color:#1557ff}
+[data-th=store] :is(#look,#shr){background:#eaf0ff;color:#1557ff}
 [data-th=store] .se{background:#eef1f6;color:#566072;height:48px;border-radius:14px;padding:0 14px;margin:16px 0 14px}[data-th=store] .se input{color:#10131a}
 [data-th=store] #chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 18px;padding:4px 20px;scrollbar-width:none}
 #chips button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;font-weight:600;font-size:15px;border:1.5px solid #d3d9e4;background:#fff}#chips [aria-pressed=true]{background:#1557ff;border-color:#1557ff;color:#fff}
@@ -96,7 +96,7 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 [data-th=files] main{padding-bottom:0}[data-th=files] :is(header,#ins){margin-inline:22px}
 [data-th=files] .top{align-items:flex-start}
 [data-th=files] h1{font:700 clamp(50px,16vw,76px)/1.14 Kufi,sans-serif;max-width:5em}
-[data-th=files] #look{background:#171a3a;color:#fff}
+[data-th=files] :is(#look,#shr){background:#171a3a;color:#fff}
 [data-th=files] .se{background:#fff;height:52px;border-radius:18px;padding:0 16px;margin:16px 0}
 [data-th=files] #ins{background:#fff}
 [data-th=files] #g{margin-top:84px}
@@ -117,7 +117,7 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 [data-th=sadu] header{background:#a3122f;color:#fff;padding-inline:20px;padding-bottom:20px}[data-th=sadu] header>*{max-width:880px;margin-inline:auto}
 [data-th=sadu] h1{font-size:clamp(32px,9.6vw,50px);line-height:1.35}
 [data-th=sadu] .su{display:block;font-size:18px;font-weight:500}
-[data-th=sadu] #look{background:#fff;color:#a3122f}
+[data-th=sadu] :is(#look,#shr){background:#fff;color:#a3122f}
 [data-th=sadu] .se{background:#fff;color:#5a4640;height:50px;border-radius:14px;padding:0 16px;margin-top:14px;--fo:#fff}
 [data-th=sadu] .bar{display:block;height:86px;background:var(--sb) center/66px 86px repeat-x}
 [data-th=sadu] #ins{border:2px solid #a3122f;margin:20px auto 0;width:calc(100% - 40px);max-width:880px}
@@ -137,13 +137,23 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 .ths button{border:0;background:none;padding:4px 0;font-weight:600;font-size:14px;line-height:1.35}.ths svg{display:block;width:min(68px,92%);aspect-ratio:1;border-radius:27%;margin:4px auto 10px;box-shadow:0 0 0 1px #0000001f}
 .ths [aria-pressed=true]{color:#1557ff}.ths [aria-pressed=true] svg{box-shadow:0 0 0 3px #fff,0 0 0 6px #1557ff}
 #ok{width:100%;min-height:50px;margin-top:14px;border:0;border-radius:15px;background:#1557ff;color:#fff;font-weight:700;font-size:17px}
+
+/* ===== مشاركة التطبيقات: الزائر يحدد بنفسه ===== */
+.btns{display:flex;gap:8px;flex:none}#shr[aria-pressed=true]{background:#fff;color:#1d1740;box-shadow:0 0 0 2px #1d1740}
+.a{position:relative}.ck{position:absolute;width:28px;height:28px;border-radius:50%;background:#fffffff2;border:2px solid #6b6785;box-shadow:0 2px 6px #0005;display:grid;place-items:center;color:transparent;pointer-events:none}
+.ck svg{width:17px;height:17px}.on .ck{background:#1557ff;border-color:#fff;color:#fff}.a.on img{transform:scale(.9);transition:transform .15s}
+@media(max-width:480px){[data-th=dawn] h1{font-size:clamp(24px,7.300vw,34px)}[data-th=sadu] h1{font-size:clamp(24px,7.200vw,34px)}}
+body.pick main{padding-bottom:120px}
+#pk{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));z-index:20;max-width:540px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:20px;background:#fff;color:#1d1740;box-shadow:0 0 0 1px #0000001a,0 14px 34px -10px #000a;font-family:Plex,system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.4;--fo:#1557ff}
+#pk span{flex:1;min-width:0}#pk button{min-height:46px;border:0;border-radius:14px;padding:0 16px;font-weight:700;background:#e9ebf3;color:#1d1740;flex:none}#pk #ps{background:#1557ff;color:#fff}#pk #ps:disabled{background:#e9ebf3;color:#6b6f80;cursor:default}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div class="top"><div><p class="dt" id="dt"></p><h1>تطبيقات الحبي</h1><p class="su">حيّاك، اختر وابدأ</p></div>
-<button id="look" type="button" aria-label="تغيير المظهر" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3.200C20.700 7 16.800 3 12 3z"/><g fill="currentColor" stroke="none"><circle cx="7.500" cy="12" r="1.400"/><circle cx="9.500" cy="7.800" r="1.400"/><circle cx="14.300" cy="7.300" r="1.400"/><circle cx="17.400" cy="11" r="1.400"/></g></svg></button></div>
+<div class="btns"><button id="shr" type="button" aria-label="مشاركة تطبيق" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4"/><path d="M7 11H5.500v9.500h13V11H17"/></svg></button>
+<button id="look" type="button" aria-label="تغيير المظهر" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3.200C20.700 7 16.800 3 12 3z"/><g fill="currentColor" stroke="none"><circle cx="7.500" cy="12" r="1.400"/><circle cx="9.500" cy="7.800" r="1.400"/><circle cx="14.300" cy="7.300" r="1.400"/><circle cx="17.400" cy="11" r="1.400"/></g></svg></button></div></div>
 <label class="se"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="ابحث عن تطبيق" aria-label="ابحث عن تطبيق" autocomplete="off"><button id="mic" type="button" aria-label="البحث بالصوت" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button></label>
 <p id="say" role="status" hidden></p>
 </header>
@@ -158,6 +168,7 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 <div id="g"></div>
 <div class="bar"></div>
 </main>
+<div id="pk" hidden><span id="pt" role="status"></span><button id="px" type="button">إلغاء</button><button id="ps" type="button" disabled>مشاركة</button></div>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">اختر المظهر</h2><p>يُحفظ اختيارك على جهازك فقط.</p><div class="ths" id="ths"></div><button id="ok" type="button">تم</button></dialog>
 <script>
 // ترتيب الأقسام. أي قسم جديد يُكتب في games.json يظهر بعدها تلقائياً
@@ -169,7 +180,7 @@ const DESC={'quran/':'المصحف كاملاً، ويحفظ موضع قراءت
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const url=p=>/^(https?:|data:|\/)/.test(p)?p:'/'+p,sec=x=>x.section||'استمتع';
 const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[؟?!.,،]/g,'').toLowerCase().trim();
-let list=[],only='',shown='',page='';
+let sharing=false,sel=new Set,list=[],only='',shown='',page='';
 // كل كلمة مكتوبة لازم توجد في الاسم أو الوصف أو القسم
 const hit=(x,q)=>{const t=norm(x.name+' '+(x.desc||DESC[x.path]||'')+' '+sec(x));return norm(q).split(/\s+/).every(w=>t.includes(w))};
 function draw(){
@@ -181,14 +192,32 @@ function draw(){
   for(const [s,m] of groups){
     const b=el('section'),r=el('div','gd'),n=m.length;
     b.className=n===1&&one-->0?'half1':n===2&&two-->0?'half2':n===4?'n4 wide':'wide';
-    for(const x of m){const a=el('a','a'),i=new Image,t=el('span','t');a.href=url(x.path);i.src=url(x.icon);i.alt='';t.append(el('b','',x.name));const d=x.desc||DESC[x.path];if(d)t.append(el('span','d',d));a.append(i,t,el('i','op','افتح'));r.append(a)}
+    for(const x of m){const a=el('a','a'),i=new Image,t=el('span','t');a.href=url(x.path);i.src=url(x.icon);i.alt='';t.append(el('b','',x.name));const d=x.desc||DESC[x.path];if(d)t.append(el('span','d',d));a.append(i,t,el('i','op','افتح'));a.dataset.p=x.path;r.append(a)}
     b.append(el('h2','',s),n?r:el('p','none','قريباً'));box.append(b);
   }
   if(!groups.length&&list.length)box.append(el('p','none','ما فيه تطبيق بهذا الاسم. جرّب كلمة ثانية.'));
   const c=$('chips');c.textContent='';for(const s of ['',...names]){const b=el('button','',s||'الكل');b.type='button';b.setAttribute('aria-pressed',String(s===only));b.onclick=()=>{only=s;draw()};c.append(b)}
-  const f=list.find(x=>x.path===FEATURE),F=$('feat');F.hidden=!f||!free;
+  const f=list.find(x=>x.path===FEATURE),F=$('feat');F.hidden=!f||!free||sharing;
   if(f){F.textContent='';F.href=url(f.path);const i=new Image;i.src=url(f.icon);i.alt='';F.append(i,el('h2','',f.name),el('p','',f.desc||DESC[f.path]||''),el('i','','افتح الآن'))}
+  marks();
 }
+// المشاركة: لا يُحدَّد شيء تلقائياً. يلمس الزائر ما يريد ثم يضغط «مشاركة»
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+function marks(){
+  for(const a of $('g').querySelectorAll('.a')){let c=a.querySelector('.ck');const on=sharing&&sel.has(a.dataset.p);a.classList.toggle('on',on);
+    if(!sharing){c?.remove();a.removeAttribute('role');a.removeAttribute('aria-checked');continue}
+    a.setAttribute('role','checkbox');a.setAttribute('aria-checked',String(on));if(!c){c=el('span','ck');c.innerHTML=TICK;a.append(c)}
+    const i=a.querySelector('img');c.style.left=i.offsetLeft-8+'px';c.style.top=i.offsetTop-8+'px'}
+  const n=sel.size;$('pk').hidden=!sharing;$('shr').setAttribute('aria-pressed',String(sharing));document.body.classList.toggle('pick',sharing);$('ps').disabled=!n;
+  $('pt').textContent=!n?'المس التطبيق اللي تبي ترسله':n===1?list.find(x=>sel.has(x.path)).name:n===2?'تطبيقان':n+(n<11?' تطبيقات':' تطبيقًا')}
+const picking=v=>{sharing=v;sel.clear();draw()};
+$('shr').onclick=()=>picking(!sharing);$('px').onclick=()=>picking(false);addEventListener('resize',()=>sharing&&marks());
+addEventListener('keydown',e=>{if(!sharing||$('dlg').open)return;if(e.key==='Escape')picking(false);else if(e.key===' '&&e.target.matches?.('.a')){e.preventDefault();e.target.click()}});
+$('g').addEventListener('click',e=>{const a=e.target.closest('.a');if(!sharing||!a)return;e.preventDefault();const p=a.dataset.p;sel.has(p)?sel.delete(p):sel.add(p);marks()});
+$('ps').onclick=async()=>{const L=list.filter(x=>sel.has(x.path)).map(x=>[x.name,new URL(url(x.path),location.origin).href]);if(!L.length)return;
+  const text=L.map(x=>x.join('\n')).join('\n\n'),d=L.length===1?{title:L[0][0],text:L[0][0],url:L[0][1]}:{title:'تطبيقات الحبي',text};
+  if(navigator.share)try{await navigator.share(d);picking(false);return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);$('pt').textContent=L.length===1?'تم نسخ الرابط ✓':'تم نسخ الروابط ✓'}catch{$('pt').textContent='تعذّر النسخ. اضغط مطوّلاً على الأيقونة وانسخ رابطها.'}};
 $('q').oninput=()=>{say('');draw()};
 // البحث بالصوت: يظهر الزر فقط في المتصفح الذي يدعمه
 const say=t=>{$('say').textContent=t;$('say').hidden=!t},SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
