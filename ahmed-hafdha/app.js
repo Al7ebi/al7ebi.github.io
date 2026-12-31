@@ -187,7 +187,7 @@ function goldColors(set){const line=cssv('acc'),mid=cssv('date'),pale=mix(cssv('
     out.push([o.index,p.index,p.name==='line'?line:L>.7?pale:L>.45?mix(pale,mid,.45):mix(pale,mid,.85)])}}return out}
 function band(k,c){const[a,b]=k.split(':').map(Number);shown.highlight(QVP.T.ayah(a,b),{mode:'band',band:c})}
 async function paintPage(set){
-  if(!shown||!$('pg'))return;set=set||(await getEngine()).set;const c=$('pg'),d=DARK(),clean=qv==='clean',W=$('reader').clientWidth,H=Math.max(420,innerHeight-($('r-top').offsetHeight+$('r-bot').offsetHeight+(clean?40:10)));
+  if(!shown||!$('pg')||!$('pg').parentNode.offsetWidth)return;set=set||(await getEngine()).set;const c=$('pg'),d=DARK(),clean=qv==='clean',W=$('reader').clientWidth,H=Math.max(420,innerHeight-($('r-top').offsetHeight+$('r-bot').offsetHeight+(clean?40:10)));
   c.style.cssText=`width:${W}px;height:${H}px`;const spec={viewportW:W,viewportH:H,padTop:4,padBottom:4,padLeft:4,padRight:4};shown.setDefaultColor(d?cssv('ink'):'#231f20');
   if(clean&&shown.page>2){let a=345,b=0;for(const w of shown.words){if(w.x0<a)a=w.x0;if(w.x1>b)b=w.x1}
     Object.assign(spec,{padLeft:14,padRight:14,cropLeft:Math.max(0,Math.min(a-2,36)),cropRight:Math.max(0,Math.min(343-b,36)),fillHeight:true,maxAspectSlack:1.15})}
@@ -200,7 +200,7 @@ async function paintPage(set){
 
 /* لمس الآية يحددها ويفتح الأدوات */
 function tapPage(e){if(!shown||!view)return;const b=$('pg').getBoundingClientRect(),h=shown.hitTestView((e.clientX-b.left-view.fitX)/view.fitScale,(e.clientY-b.top-view.fitY)/view.fitScale),w=h&&h.word>=0&&shown.words[h.word];
-  const k=w&&w.ayah?w.surah+':'+w.ayah:null;if(!$('tools').hidden&&(k===sel||!k))return tools(false);sel=k;shown.ay=null;tools(true);paintPage()}
+  const k=w&&w.ayah?w.surah+':'+w.ayah:null;if(!$('tools').hidden&&(k===sel||!k))return tools(false);sel=k;shown.ay=null;$('tools').classList.toggle('up',e.clientY>innerHeight*.52);tools(true);paintPage()}
 function tools(on){$('tools').hidden=!on;if(!on){sel=null;if(shown)shown.ay=null;paintPage();return}drawTools()}
 const curAy=()=>sel||playing&&pages[page].some(r=>r[0]+':'+r[1]===playing)&&playing||pages[page][0].slice(0,2).join(':'),rowOf=k=>QD.find(r=>r[0]+':'+r[1]===k),nameOf=k=>{const[a,b]=k.split(':');return`${SURAHS[a-1][0]} ${ar(b)}`};
 let marks=store.get('marks',[]);
@@ -220,7 +220,7 @@ ya.onended=()=>{if(!playing)return;const[a,b]=playing.split(':').map(Number);if(
 ya.onplay=ya.onpause=playUi;ya.onerror=()=>{if(!playing)return;stopAy();toast(framed?'التلاوة تعمل في الموقع المنشور':'تعذّر تشغيل التلاوة، تحقّق من الاتصال')};
 
 /* التفسير الميسر */
-let taf;const getTaf=()=>taf||(taf=inflate('mushaf/tafsir.bin').then(b=>JSON.parse(new TextDecoder().decode(b))).catch(e=>{taf=null;throw e}));let tafK;
+let taf;const getTaf=()=>taf||(taf=inflate('mushaf/muyassar.bin').then(b=>JSON.parse(new TextDecoder().decode(b))).catch(e=>{taf=null;throw e}));let tafK;
 async function openTaf(k){tafK=k;const i=QD.findIndex(r=>r[0]+':'+r[1]===k),r=QD[i];$('tf-h').textContent=nameOf(k);$('tf-a').textContent=r[3]+' ۝'+ar(r[1]);$('tf-t').textContent='جارٍ فتح التفسير…';if(!$('tafd').open)$('tafd').showModal();$('tf-b').scrollTop=0;$('tf-p').disabled=!i;$('tf-n').disabled=i===QD.length-1;
   try{const t=(await getTaf())[i];if(tafK===k)$('tf-t').textContent=t}catch{$('tf-t').textContent='تعذّر فتح التفسير، تحقّق من الاتصال.'}}
 const tafGo=d=>{const r=QD[QD.findIndex(r=>r[0]+':'+r[1]===tafK)+d];if(!r)return;sel=r[0]+':'+r[1];openTaf(sel);if(r[2]!==page)openPage(r[2]);else{paintPage();drawTools()}};
@@ -318,7 +318,7 @@ const fwd=()=>{if(page>603){if(fromKh){markDone();drawDone()}return}if(fromKh)ma
 $('r-next').onclick=fwd;$('r-prev').onclick=bwd;
 $('r-play').onclick=()=>{if(!playing)playAy(curAy());else if(ya.paused)ya.play().catch(()=>{});else ya.pause()};
 $('r-text').addEventListener('click',e=>{if(e.target.id==='pg'&&!swiped)tapPage(e);else if(!swiped&&!fs)tools($('tools').hidden)});
-$('r-num').parentNode.onclick=()=>tools($('tools').hidden);
+$('r-num').parentNode.onclick=()=>{$('tools').classList.remove('up');tools($('tools').hidden)};
 $('tl-r').oninput=e=>{$('tl-n').textContent=`${ar(e.target.value)} من ٦٠٤، ${SURAHS[firstSur(+e.target.value)][0]}`};$('tl-r').onchange=e=>{stopAy();openPage(+e.target.value)};
 $('tl-play').onclick=()=>playAy(curAy());$('tl-taf').onclick=()=>openTaf(curAy());
 $('tl-share').onclick=()=>{const k=curAy(),x=rowOf(k),t=`﴿${x[3]}﴾\n[${nameOf(k)}]`,u=location.href.split(/[?#]/)[0]+'#page-'+page;if(!framed&&navigator.share)navigator.share({text:t+'\n\n'+sig('d')+'\n'+u}).catch(()=>{});else copy(t+(framed?'':'\n'+u))};
@@ -345,7 +345,7 @@ if(!framed&&'serviceWorker'in navigator&&document.querySelector('link[rel=manife
   navigator.serviceWorker.register('sw.js').catch(()=>{});let ev;
   if(!matchMedia('(display-mode:standalone)').matches&&!navigator.standalone)$('inst').hidden=false;
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>$('inst').hidden=true);
-  const MC='ahlib-mushaf-1',MF=[...Array.from({length:604},(_,i)=>`mushaf/${P3(i+1)}.bin`),...['page-frames','surah-headers','ayah-markers','labels','margin-frames','opening-frames','tafsir'].map(k=>`mushaf/${k}.bin`)];let dl=false;
+  const MC='ahlib-mushaf-1',MF=[...Array.from({length:604},(_,i)=>`mushaf/${P3(i+1)}.bin`),...['page-frames','surah-headers','ayah-markers','labels','margin-frames','opening-frames','muyassar'].map(k=>`mushaf/${k}.bin`)];let dl=false;
   const offState=async()=>{const c=await caches.open(MC),h=new Set((await c.keys()).map(q=>new URL(q.url).pathname.split('/').slice(-2).join('/')));return{c,need:MF.filter(f=>!h.has(f))}};
   const offShow=n=>{$('off').hidden=false;$('off-s').textContent=n?(dl?`جارٍ التحميل: ${ar(Math.floor((1-n/MF.length)*100))}٪`:'لقراءته بلا إنترنت، نحو ٤٣ ميجابايت'):'محفوظ كاملًا في جهازك';$('off-b').style.width=(1-n/MF.length)*100+'%'};
   async function offGet(){if(dl)return;dl=true;navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});let{c,need}=await offState(),n=need.length,bad=0;offShow(n);
