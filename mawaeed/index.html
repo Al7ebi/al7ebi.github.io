@@ -754,4 +754,5 @@ calc();money();view();setInterval(tick,1000);
 // تحديث تلقائي: إذا رجعت للصفحة ونزلت نسخة جديدة تُحمّل وحدها، والبيانات باقية
 if('serviceWorker'in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{});let v0='';const chk=async()=>{try{const a=await fetch('./',{cache:'no-cache'});if(!a.ok)return;const t=await a.text();if(!v0)v0=t;else if(t!==v0&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))location.reload()}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})}
 </script>
+<script src="/nav.js"></script>
 </body></html>

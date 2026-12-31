@@ -1,6 +1,6 @@
 /* الصفحة والتنسيق والبرمجة تُطلب من الشبكة أولاً فتصل تحديثاتها وحدها. عند تعديل data أو fonts أو icons غيّر رقم الإصدار */
 const VERSION = "quran-v1";
-const SHELL = ["./", "index.html", "manifest.json", "css/style.css", "js/app.js", "js/quran-meta.js", "js/quran.js", "data/quran.json",
+const SHELL = ["./", '/nav.js', "index.html", "manifest.json", "css/style.css", "js/app.js", "js/quran-meta.js", "js/quran.js", "data/quran.json",
   "fonts/uthmanic-hafs.ttf", "fonts/amiri-bold.woff2", "fonts/cairo-500.woff2", "fonts/cairo-700.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 

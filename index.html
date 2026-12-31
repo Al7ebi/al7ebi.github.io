@@ -204,7 +204,12 @@ const load=async()=>{try{const t=await(await fetch('/games.json',{cache:'no-cach
 // عند الرجوع للتطبيق: حدّث القائمة، وإذا تغيّرت الصفحة نفسها أعد تحميلها
 const fresh=async()=>{$('dt').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long'}).format(new Date);load();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{});try{const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return;const t=await r.text();if(page&&t!==page)location.reload();page=t}catch{}};
 fresh();addEventListener('pageshow',e=>{if(e.persisted)fresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});addEventListener('online',fresh);
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if('serviceWorker'in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});
+// يحفظ كل التطبيقات للعمل بدون نت من أول فتحة: كل تطبيق عليه sw في games.json ينزّل ملفاته بنفسه، واحداً بعد الآخر
+let kept=false;const keep=async()=>{if(kept||!navigator.onLine||navigator.connection?.saveData||!list.length)return;kept=true;await navigator.serviceWorker.ready;navigator.storage?.persist?.().catch(()=>{});
+  for(const x of list)if(x.sw)try{const r=await navigator.serviceWorker.register(url(x.path)+'sw.js',{scope:url(x.path),updateViaCache:x.path==='lammah/'?'none':'imports'}),w=r.installing;
+    if(w)await new Promise(ok=>{const f=()=>{if(w.state!=='installing')ok()};w.addEventListener('statechange',f);f();setTimeout(ok,60000)})}catch{}};
+const tryKeep=()=>setTimeout(keep,3000);document.readyState==='complete'?tryKeep():addEventListener('load',tryKeep);addEventListener('online',tryKeep)}
 // المظهر
 const sq=(x,y,s,c,r=4)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${r}" fill="${c}"/>`,K=['#1f8a78','#ffc42e','#ff4a9e','#2db5a6','#ea5a3c','#2558bd'];
 const six=(y,f)=>K.map((c,i)=>f(18+i%3*30,y+(i/3|0)*22,c)).join('');
@@ -224,5 +229,6 @@ let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('g
 $('go').onclick=async()=>{if(!ask)return;const a=ask;ask=null;a.prompt();await a.userChoice;$('go').hidden=true;$('and').hidden=ios};
 addEventListener('appinstalled',()=>$('ins').hidden=true);
 </script>
+<script src="/nav.js"></script>
 </body>
 </html>

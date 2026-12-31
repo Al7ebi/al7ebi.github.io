@@ -3,20 +3,23 @@
   "name": "القرآن الكريم",
   "path": "quran/",
   "icon": "quran/icons/maskable-512.png",
-  "section": "دينية"
+  "section": "دينية",
+  "sw": true
  },
  {
   "name": "آية وحديث",
   "path": "ayah-hadith/",
   "icon": "ayah-hadith/icons/maskable-512.png",
-  "section": "دينية"
+  "section": "دينية",
+  "sw": true
  },
  {
   "name": "مكتبة أحمد وحفظاء",
   "path": "ahmed-hafdha/",
   "icon": "ahmed-hafdha/icon-mask.png",
   "section": "دينية",
-  "desc": "صدقة جارية لهما: مصحف وأذكار وأدعية وصلاة"
+  "desc": "صدقة جارية لهما: مصحف وأذكار وأدعية وصلاة",
+  "sw": true
  },
  {
   "name": "كتل لينة",
@@ -40,7 +43,8 @@
   "name": "ألوان وأرقام",
   "path": "alwan/",
   "icon": "alwan/icon-512.png",
-  "section": "استمتع"
+  "section": "استمتع",
+  "sw": true
  },
  {
   "name": "مين يعرف؟",
@@ -52,40 +56,46 @@
   "name": "لمّاح",
   "path": "lammah/",
   "icon": "lammah/icon-512.png",
-  "section": "استمتع"
+  "section": "استمتع",
+  "sw": true
  },
  {
   "name": "لون يومك",
   "path": "lawn/",
   "icon": "lawn/icon-512.png",
-  "section": "مهام"
+  "section": "مهام",
+  "sw": true
  },
  {
   "name": "عدّاد المواعيد",
   "path": "mawaeed/",
   "icon": "mawaeed/icon-512.png",
   "section": "مهام",
-  "desc": "كم باقي على المناسبات والراتب والصلاة"
+  "desc": "كم باقي على المناسبات والراتب والصلاة",
+  "sw": true
  },
  {
   "name": "منظّم حياتي",
   "path": "hayati/",
   "icon": "hayati/icon-512.png",
   "section": "مهام",
-  "desc": "جدول يومك وعاداتك وتحدي 40 يوم والتقويم"
+  "desc": "جدول يومك وعاداتك وتحدي 40 يوم والتقويم",
+  "sw": true
  },
  {
   "name": "جدول الضرب",
   "path": "multiplication/",
   "icon": "multiplication/icon-512.png",
-  "section": "تعليم"
+  "section": "تعليم",
+  "sw": true
  },
  {
   "name": "جدولي",
   "path": "jadwali-app/",
   "icon": "jadwali-app/icon-512.png",
   "section": "تعليم",
-  "desc": "حصصك وتنبيهاتها بـ36 ثيمًا"
+  "desc": "حصصك وتنبيهاتها بـ36 ثيمًا",
+  "sw": true
  },
  {
   "name": "السبورة الرقمية",
@@ -104,6 +114,7 @@
   "path": "math5/",
   "icon": "math5/icon-512.png",
   "section": "تعليم",
-  "desc": "مسابقات رياضيات الصف الخامس بين الفرق"
+  "desc": "مسابقات رياضيات الصف الخامس بين الفرق",
+  "sw": true
  }
 ]

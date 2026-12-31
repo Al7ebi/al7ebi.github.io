@@ -861,5 +861,6 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({S,prog,level:state.level,stage:state.sta
 if(hot&&hot.ready)hot.ready(boot); else boot((hot&&hot.data)||{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script>
+<script src="/nav.js"></script>
 </body>
 </html>
