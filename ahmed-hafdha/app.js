@@ -265,8 +265,31 @@ function drawKhatma(){
 
 /* ---------- الاستماع ---------- */
 let rec=Math.max(0,RECITERS.findIndex(r=>r[1]===store.get('qari',''))),tr=store.get('track',0);
-const src=()=>`https://cdn.mp3quran.net/audio/${RECITERS[rec][1]}/${P3(tr+1)}.mp3`;
-const tmc=new Map,times=(r,s)=>{const u=`https://api.mp3quran.net/v4/recitations/${RECITERS[r][1]}/surahs/${s}/ayah-timings`;if(!tmc.has(u)){const p=fetch(u).then(x=>{if(!x.ok)throw 0;return x.json()}).then(x=>x.data.ayahs);p.catch(()=>tmc.delete(u));tmc.set(u,p)}return tmc.get(u)};
+const cdn=k=>`https://cdn.mp3quran.net/audio/${k}.mp3`,keyOf=s=>`${RECITERS[rec][1]}/${P3(s)}`,src=()=>saved.get(keyOf(tr+1))?.url||cdn(keyOf(tr+1));
+/* حفظ السورة للاستماع بلا إنترنت: أجزاء في IndexedDB كي يُستأنف التحميل المنقطع، ومعها توقيت الآيات */
+const saved=new Map,getting=new Map,PART=4<<20;let idb;
+const DB=()=>idb||(idb=new Promise((ok,no)=>{const q=indexedDB.open('ahlib-audio',1);q.onupgradeneeded=()=>{q.result.createObjectStore('meta');q.result.createObjectStore('parts')};q.onsuccess=()=>ok(q.result);q.onerror=()=>{idb=null;no(q.error)}}));
+const dbx=async(m,f)=>{const d=await DB();return new Promise((ok,no)=>{const t=d.transaction(['meta','parts'],m),q=f(t.objectStore('meta'),t.objectStore('parts'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const rng=k=>IDBKeyRange.bound(k+'#',k+'#~'),pk=(k,n)=>`${k}#${String(n).padStart(4,'0')}`;
+async function openSaved(k){const m=await dbx('readonly',x=>x.get(k));if(!m||!m.done)return;const b=await dbx('readonly',(x,y)=>y.getAll(rng(k)));saved.set(k,{url:URL.createObjectURL(new Blob(b,{type:'audio/mpeg'})),t:m.t,size:m.have})}
+const savedReady=framed||!self.indexedDB?Promise.resolve():dbx('readonly',x=>x.getAllKeys()).then(ks=>Promise.all(ks.map(openSaved))).then(()=>drawCards()).catch(()=>{});
+async function dropSaved(k){await dbx('readwrite',(x,y)=>{x.delete(k);y.delete(rng(k))});const o=saved.get(k);saved.delete(k);if(o&&srcOn===o.url)stop();if(o)URL.revokeObjectURL(o.url)}
+async function saveSurah(k){if(getting.has(k))return;const g={have:0,all:0};getting.set(k,g);drawCards();navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
+  try{const[c,s]=[k.slice(0,-4),+k.slice(-3)],t=await times(RECITERS.findIndex(r=>r[1]===c),s);
+    let m=await dbx('readonly',x=>x.get(k))||{n:0,have:0},r=await fetch(cdn(k),m.have?{headers:{Range:`bytes=${m.have}-`}}:{});
+    if(r.status===416)await dropSaved(k);if(!r.ok)throw 0;if(m.have&&r.status!==206){await dbx('readwrite',(x,y)=>{x.delete(k);y.delete(rng(k))});m={n:0,have:0}}
+    g.have=m.have;const len=+r.headers.get('content-length');g.all=len?m.have+len:0;const rd=r.body.getReader();let buf=[],sz=0;
+    const flush=async()=>{if(!sz)return;const b=new Blob(buf),n=m.n;m={...m,n:n+1,have:m.have+sz};buf=[];sz=0;await dbx('readwrite',(x,y)=>{y.put(b,pk(k,n));x.put(m,k)})};
+    try{for(;;){const{done,value}=await rd.read();if(done)break;buf.push(value);sz+=value.length;g.have+=value.length;if(sz>=PART)await flush();if(Date.now()-(g.at||0)>400){g.at=Date.now();drawCards()}}}finally{await flush()}
+    if(g.all&&m.have!==g.all)throw 0;m={...m,done:true,t};await dbx('readwrite',x=>x.put(m,k));await openSaved(k);toast('حُفظت السورة، تعمل الآن بلا إنترنت')}
+  catch(e){toast(e&&e.name==='QuotaExceededError'?'لا توجد مساحة كافية في جهازك':'انقطع التحميل، اضغط لإكماله من حيث توقف')}
+  getting.delete(k);drawCards()}
+const MB=n=>ar(Math.max(1,Math.round(n/1e6)));let ask={}; // خطوة التأكيد قبل التحميل أو الحذف
+async function saveTap(k){if(getting.has(k))return;const has=saved.has(k);
+  if(ask.k===k){ask={};if(has){await dropSaved(k);toast('حُذفت من جهازك');drawCards()}else saveSurah(k);return}
+  if(has)ask={k,t:'اضغط مرة أخرى لحذفها'};else{ask={k,t:'اضغط مرة أخرى لبدء التحميل'};try{const n=+(await fetch(cdn(k),{method:'HEAD'})).headers.get('content-length');if(n&&ask.k===k)ask.t=`الحجم ${MB(n)} ميجابايت، اضغط للتحميل`}catch{if(!navigator.onLine){ask={};toast('لا يوجد اتصال بالإنترنت')}}}drawCards()}
+
+const tmc=new Map,times=(r,s)=>{const sv=saved.get(`${RECITERS[r][1]}/${P3(s)}`);if(sv)return Promise.resolve(sv.t);const u=`https://api.mp3quran.net/v4/recitations/${RECITERS[r][1]}/surahs/${s}/ayah-timings`;if(!tmc.has(u)){const p=fetch(u).then(x=>{if(!x.ok)throw 0;return x.json()}).then(x=>x.data.ayahs);p.catch(()=>tmc.delete(u));tmc.set(u,p)}return tmc.get(u)};
 const mm=s=>isFinite(s)?ar(Math.floor(s/60))+':'+ar(String(Math.floor(s%60)).padStart(2,'0')):'--:--';
 function drawListen(){$('l-rec').value=rec;$('l-list').innerHTML=SURAHS.map((x,i)=>`<li><button data-tr="${i}"${i===tr&&live?' aria-current="true"':''}><i>${ar(i+1)}</i><span><b>${x[0]}</b></span><small>${i===tr&&live?'الآن':'استمع'}</small></button></li>`).join('')}
 const posK=s=>`pos${s}-${RECITERS[rec][1]}`,CARDS=[[18,'kahf'],[2,'bq']];
@@ -284,16 +307,18 @@ function play(i,c=0,ay=0){keepPos();card=c;tr=i;live=true;document.body.classLis
   if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'سورة '+SURAHS[tr][0],artist:RECITERS[rec][0],album:sig('d')})}
 function stop(){keepPos();go++;live=false;card=0;playing=null;tm=null;srcOn='';pend=au.muted=false;document.body.classList.remove('bq-on');au.pause();au.removeAttribute('src');$('player').hidden=true;drawListen();drawCards();playUi();if(!$('reader').hidden)paintPage()}
 let posT=0;function keepPos(){if(card&&live&&!pend&&!au.ended&&au.currentTime>5)store.set(posK(card),Math.floor(au.currentTime))}
-au.onerror=()=>{if(!live)return;if(card||!$('reader').hidden){stop();toast(framed?'التلاوة تعمل في الموقع المنشور':'تعذّر تشغيل التلاوة، تحقّق من الاتصال')}else $('pl-err').hidden=false};
+au.onerror=()=>{if(!live)return;if(card||!$('reader').hidden){stop();toast(framed?'التلاوة تعمل في الموقع المنشور':navigator.onLine?'تعذّر تشغيل التلاوة، تحقّق من الاتصال':'هذه السورة بصوت هذا القارئ غير محفوظة في جهازك')}else $('pl-err').hidden=false};
 au.onended=()=>{if(card){store.set(posK(card),0);stop()}else if(tr<113)play(tr+1);else stop()};
 /* بطاقتا الكهف والبقرة: قراءة واستماع */
 function drawCards(){for(const[s,id]of CARDS){const q=c=>$(id).querySelector(c),on=card===s&&live,run=on&&!au.paused,at=on&&!pend&&au.currentTime?au.currentTime:store.get(posK(s),0),d=on&&au.duration;
   q('.c-t').textContent=run?'إيقاف مؤقت':at>5?'أكمل الاستماع':'استمع';q('.c-go').classList.toggle('on',run);q('select').value=rec;
-  q('.c-s').textContent=d?mm2(au.currentTime)+' من '+mm2(d):at>5?'توقفت عند '+mm2(at):'';q('.c-bar').hidden=!d;const k=q('.c-bar input');if(d&&document.activeElement!==k)k.value=au.currentTime/d*1000;q('.c-0').hidden=!(at>5)}}
+  q('.c-s').textContent=d?mm2(au.currentTime)+' من '+mm2(d):at>5?'توقفت عند '+mm2(at):'';q('.c-bar').hidden=!d;const k=q('.c-bar input');if(d&&document.activeElement!==k)k.value=au.currentTime/d*1000;q('.c-0').hidden=!(at>5);
+  const key=keyOf(s),g=getting.get(key),b=q('.c-off');b.hidden=framed||!self.indexedDB;b.classList.toggle('ok',saved.has(key)&&!g);b.querySelector('span').textContent=g?(g.all?`جارٍ الحفظ: ${MB(g.have)} من ${MB(g.all)} ميجابايت`:'جارٍ الحفظ…'):ask.k===key?ask.t:saved.has(key)?'محفوظة، تعمل بلا إنترنت':'احفظها للاستماع بلا إنترنت'}}
 const mm2=x=>{x=Math.floor(x);const h=Math.floor(x/3600),z=n=>ar(String(n).padStart(2,'0'));return(h?ar(h)+':':'')+z(Math.floor(x/60)%60)+':'+z(x%60)};
 const toggle=()=>au.paused?au.play().catch(()=>{}):au.pause();
 for(const[s,id]of CARDS){const q=c=>$(id).querySelector(c),mine=()=>card===s&&live;
   q('.c-go').onclick=()=>mine()?toggle():play(s-1,s);
+  q('.c-off').onclick=()=>saveTap(keyOf(s));
   q('.c-0').onclick=()=>{store.set(posK(s),0);if(mine())au.currentTime=0;drawCards()};
   q('.c-bar input').onchange=e=>{if(mine()&&au.duration)au.currentTime=e.target.value/1000*au.duration;e.target.blur()};
   q('select').innerHTML=RECITERS.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');q('select').onchange=e=>setRec(e.target.value);
