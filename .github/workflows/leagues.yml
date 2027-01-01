@@ -1,0 +1,27 @@
+name: تحديث جداول الدوريات
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/leagues/**', '.github/workflows/leagues.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/leagues/update_leagues.py mawaeed/leagues.json
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet mawaeed/leagues.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mawaeed/leagues.json
+          git commit -m "كم باقي: تحديث جداول الدوريات"
+          git pull --rebase && git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
