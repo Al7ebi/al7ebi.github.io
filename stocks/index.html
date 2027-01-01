@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دليل الأسهم</title>
-<script src="/lock.js"></script>
 <meta name="description" content="دليل الأسهم السعودية والأمريكية: الاسم والرمز والقطاع، مع تنبيهات الإجازات والأخبار.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#22304a"><meta name="apple-mobile-web-app-title" content="دليل الأسهم">
@@ -48,8 +47,16 @@ h1:focus{outline:0}#q{width:100%;max-width:560px;height:52px;border:0;border-rad
 <section class="note" aria-label="أهم الأخبار والتنبيهات"><div id="one"></div><div id="all" hidden></div>
 <div class="nb"><div class="dots" id="dots"></div><button id="ex" aria-expanded="false">عرض الكل</button></div></section>
 <h1 id="h" tabindex="-1"></h1><p class="st" id="st"></p>
-<input id="q" type="search" placeholder="ابحث بالاسم العربي أو الإنجليزي أو الرمز" aria-label="ابحث بالاسم أو الرمز أو القطاع" autocomplete="off">
+<input id="q" type="search" placeholder="ابحث بالاسم العربي أو الإنجليزي أو الرمز" aria-label="ابحث بالاسم أو الرمز أو القطاع" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
+<div id="sg" role="status"></div>
 </div></header>
+<style>
+#sg:empty{display:none}#sg{margin-top:12px}#sg b{display:block;margin-bottom:8px}
+#sg div{display:flex;flex-wrap:wrap;gap:8px}#sg button{min-height:46px;padding:4px 14px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;font-size:15px;text-align:start}
+#sg button strong{direction:ltr;unicode-bidi:isolate;margin-inline-end:8px}
+.sy mark{background:#ffd54a;color:#1d1a08;border-radius:4px;padding:0 1px}
+body.find :is(#nav,#seg,#chips){display:none}body.find #market{min-height:100vh;padding-top:14px}
+</style>
 <style>
 #nav{position:sticky;top:0;z-index:5;background:var(--field);color:#fff}
 #nav .w{display:flex;justify-content:space-between;gap:10px;padding-block:8px}
@@ -1096,16 +1103,41 @@ function chips(){const m=M[mk],c={};let all=0;for(const s of m.list)if(inSeg(s))
  if(sec&&!c[sec])sec='';
  $('chips').innerHTML=[['','الكل',all],...Object.keys(m.sec).filter(k=>c[k]).map(k=>[k,m.sec[k][0],c[k]])].map(([k,n,x])=>`<button data-k="${k}" aria-pressed="${k===sec}">${n}<span>${x}</span></button>`).join('');
  $('seg').hidden=mk!=='sa';$('seg').innerHTML=[['','الكل'],['m','السوق الرئيسية'],['n','نمو']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===seg}">${n}</button>`).join('')}
-function show(){const m=M[mk],q=norm($('q').value.trim()),w=q.split(/\s+/);
- const r=m.list.filter((s,i)=>inSeg(s)&&(!sec||s[3]===sec)&&w.every(x=>m.idx[i].includes(x)));
- if(q)r.sort((a,b)=>(b[0].toLowerCase()===q)-(a[0].toLowerCase()===q)||b[0].toLowerCase().startsWith(q)-a[0].toLowerCase().startsWith(q));
- $('g').innerHTML=r.map(([y,n,e,k])=>`<li><a href="https://www.tradingview.com/symbols/${m.url(y)}/" target="_blank" rel="noopener"><span class="nm">${esc(n)}</span><span class="sy">${y}</span><span class="se" style="--c:light-dark(${COL[m.sec[k][1]]})">${m.sec[k][0]}</span></a></li>`).join('')||'<li class="none">لا يوجد سهم بهذا الاسم. جرّب الرمز أو غيّر القطاع.</li>'}
+const low=s=>s.toLowerCase();
+// مسافة الخطأ بين كلمتين: حرف ناقص أو زائد أو مبدّل أو حرفان معكوسان
+function dist(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+ return d[a.length][b.length]}
+const head=(a,b)=>{let n=0;while(n<a.length&&a[n]===b[n])n++;return n};
+function near(m,q){const code=/^[a-z0-9.]+$/.test(q),out=[];
+ if(q.length<2)return out;
+ m.list.forEach((s,i)=>{const y=low(s[0]);let best=code&&q.length<7?{d:dist(q,y),t:y.length<4||/^\d/.test(q)?1:2,h:head(q,y)}:null;
+  if(best&&best.d>Math.min(best.t,q.length-1))best=null;
+  if(q.length>3)for(const w of norm(s[1]+' '+s[2]).split(/[\s()]+/)){if(w.length<4)continue;const a=w.replace(/^ال/,''),b=q.replace(/^ال/,''),d=dist(b,a);if(d<=(b.length>6?2:1)&&(!best||d<best.d))best={d,h:head(b,a)}}
+  if(best)out.push({s,i,...best})});
+ const min=Math.min(...out.map(x=>x.d));return out.filter(x=>x.d===min).sort((a,b)=>b.h-a.h||a.i-b.i).slice(0,4).map(x=>x.s)}
+function show(){const m=M[mk],q=norm($('q').value.trim()),w=q.split(/\s+/);document.body.classList.toggle('find',!!q);
+ const rank=s=>{const y=low(s[0]);return y===q?0:y.startsWith(q)?1:y.includes(q)?2:norm(s[1]+' '+s[2]).split(/\s+/).some(x=>x.replace(/^ال/,'').startsWith(w[0].replace(/^ال/,'')))?3:4};
+ let r=m.list.filter((s,i)=>q?w.every(x=>m.idx[i].includes(x)):inSeg(s)&&(!sec||s[3]===sec));
+ let sg='';
+ if(q){r=r.map(s=>[rank(s),s]).sort((a,b)=>a[0]-b[0]);
+  if(!r.length||r[0][0]===4){const o=mk==='us'?'sa':'us',x=M[o].list.find(s=>low(s[0])===q),n=near(m,q);
+   if(x)sg=`<b>هذا الرمز في ${M[o].n}:</b><div><button data-m="${o}" data-y="${x[0]}"><strong>${x[0]}</strong>${esc(x[1])}</button></div>`;
+   else if(n.length)sg=`<b>هل تقصد؟</b><div>${n.map(s=>`<button data-y="${s[0]}"><strong>${s[0]}</strong>${esc(s[1])}</button>`).join('')}</div>`}
+  r=r.map(x=>x[1])}
+ if($('sg').innerHTML!==sg)$('sg').innerHTML=sg;
+ const sym=y=>{const i=q?low(y).indexOf(q):-1;return i<0?y:y.slice(0,i)+'<mark>'+y.slice(i,i+q.length)+'</mark>'+y.slice(i+q.length)};
+ $('g').innerHTML=r.map(([y,n,e,k])=>`<li><a href="https://www.tradingview.com/symbols/${m.url(y)}/" target="_blank" rel="noopener"><span class="nm">${esc(n)}</span><span class="sy">${sym(y)}</span><span class="se" style="--c:light-dark(${COL[m.sec[k][1]]})">${m.sec[k][0]}</span></a></li>`).join('')||(sg?'':'<li class="none">لا يوجد سهم قريب من هذا البحث.</li>')}
+$('sg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const y=b.dataset.y;
+ if(b.dataset.m){location.hash=b.dataset.m;route()}$('q').value=y;show()};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.k;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);show()};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;seg=b.dataset.k;chips();show()};
-$('q').oninput=show;
-function route(first){const k=location.hash.slice(1);mk=M[k]?k:'';sec=seg='';$('q').value='';document.body.className=mk;
+$('q').oninput=()=>{const first=!document.body.classList.contains('find');show();if(first&&$('q').value)scrollTo({top:$('q').getBoundingClientRect().top+scrollY-12})};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
+function route(first){const k=location.hash.slice(1);mk=M[k]?k:'';sec=seg='';$('q').value='';document.body.className=mk;$('sg').innerHTML='';
  $('home').hidden=!!mk;$('market').hidden=$('nav').hidden=$('q').hidden=!mk;
- $('h').textContent=mk?M[mk].h:'دليل الأسهم';
+ $('h').textContent=mk?M[mk].h:'الأسهم السعودية والأمريكية';
  $('q').placeholder=mk==='sa'?'ابحث بالاسم أو الرمز أو القطاع':'ابحث بالاسم العربي أو الإنجليزي أو الرمز';
  $('f').textContent=mk?M[mk].f:'الأوقات كلها بتوقيت الرياض.';
  if(mk){const o=mk==='us'?'sa':'us';$('other').href='#'+o;$('other').innerHTML=M[o].n+CH;chips();show()}else $('g').innerHTML='';
