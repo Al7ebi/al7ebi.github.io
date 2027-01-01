@@ -27,7 +27,7 @@ body.us{--field:var(--us)}body.sa{--field:var(--sa)}[hidden]{display:none!import
 </style></head><body>
 <style>
 .top{background:var(--field);color:#fff;padding-block:14px 26px}
-.note{background:light-dark(#f2f5fb,#25324f);color:var(--ink);border-radius:28px;padding:14px 16px;max-width:680px;margin:auto;box-shadow:0 8px 24px #0003}
+.note{background:light-dark(#f2f5fb,#25324f);color:var(--ink);border-radius:28px;padding:14px 16px;max-width:680px;margin:0 0 16px;box-shadow:0 8px 24px #0003}
 .row{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start}
 .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:light-dark(#fff,#111b30)}
 .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -39,14 +39,14 @@ body.us{--field:var(--us)}body.sa{--field:var(--sa)}[hidden]{display:none!import
 .dots button::before{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:9px;background:var(--mut);opacity:.4}
 .dots [aria-current=true]::before{width:20px;background:currentColor;opacity:1}
 #ex{border:0;background:none;min-height:40px;padding:0 8px;font-weight:600;font-size:14px;cursor:pointer}
-h1{font-size:clamp(30px,7vw,46px);line-height:1.15;margin:26px 0 4px;font-weight:700}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.15;margin:6px 0 4px;font-weight:700}
 .st{margin:0 0 16px;color:#e6eefc}.st:empty{display:none}
 h1:focus{outline:0}#q{width:100%;max-width:560px;height:52px;border:0;border-radius:14px;padding:0 16px;font-size:17px;background:var(--card);color:var(--ink);display:block}
 </style>
 <header class="top"><div class="w">
+<h1 id="h" tabindex="-1"></h1><p class="st" id="st"></p>
 <section class="note" aria-label="أهم الأخبار والتنبيهات"><div id="one"></div><div id="all" hidden></div>
 <div class="nb"><div class="dots" id="dots"></div><button id="ex" aria-expanded="false">عرض الكل</button></div></section>
-<h1 id="h" tabindex="-1"></h1><p class="st" id="st"></p>
 <input id="q" type="search" placeholder="ابحث بالاسم العربي أو الإنجليزي أو الرمز" aria-label="ابحث بالاسم أو الرمز أو القطاع" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
 <div id="sg" role="status"></div>
 </div></header>
