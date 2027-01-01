@@ -106,6 +106,9 @@ body.time .note{display:none}body.time .top{padding-bottom:8px}
 </style>
 <section class="w" id="hm" hidden></section>
 <nav id="tab" aria-label="الأقسام"></nav>
+<div id="toast" role="status"></div>
+<style>#g a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:transform .15s}#g a.hold{transform:scale(.95)}
+#toast{position:fixed;z-index:20;bottom:84px;left:50%;transform:translate(-50%,12px);background:#101722;color:#fff;padding:11px 20px;border-radius:12px;font-weight:600;font-size:16px;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:.18s}#toast.on{opacity:1;transform:translate(-50%,0);visibility:visible}</style>
 <style>#hm,#tab,.av,#q.hq{display:none}</style>
 <section class="w" id="time" hidden>
 <div class="sg3" id="ck" role="group" aria-label="شكل الساعة"><button data-c="e">خريطة العالم</button><button data-c="d">بطاقات المدن</button><button data-c="f">لوحة الأسواق</button><button data-c="b">ساعة بعقارب</button><button data-c="a">قرص اليوم</button><button data-c="c">خط الزمن</button></div>
@@ -1116,8 +1119,8 @@ const UE=['2027-11-26','2028-07-03','2028-11-24'];
 const EV=[['2027-01-08',8.5,'تقرير الوظائف الأمريكي','بيانات ديسمبر'],['2027-02-05',8.5,'تقرير الوظائف الأمريكي','بيانات يناير'],['2027-01-13',8.5,'بيانات التضخم الأمريكي CPI','بيانات ديسمبر'],['2027-02-11',8.5,'بيانات التضخم الأمريكي CPI','بيانات يناير'],...['01-27','03-17','04-28','06-09','07-28','09-15','11-17'].map(d=>['2027-'+d,14,'قرار الفائدة من الفيدرالي','اجتماع لجنة السوق المفتوحة'])];
 const SH={};const span=(a,b,n)=>{for(let t=Date.parse(a+'T00:00Z');t<=Date.parse(b+'T00:00Z');t+=864e5)SH[new Date(t).toISOString().slice(0,10)]=n};
 span('2027-02-22','2027-02-22','يوم التأسيس');span('2027-03-07','2027-03-11','عيد الفطر');span('2027-05-16','2027-05-20','عيد الأضحى');span('2027-09-23','2027-09-23','اليوم الوطني');span('2028-02-22','2028-02-22','يوم التأسيس');span('2028-02-27','2028-03-02','عيد الفطر');span('2028-05-03','2028-05-09','عيد الأضحى');
-const M={us:{n:'السوق الأمريكي',h:'الأسهم الأمريكية',tz:'America/New_York',off:[4,5],wk:[0,6],hol:UH,early:UE,o:9.5,c:16,list:US,sec:USEC,url:y=>y,sub:'شركات S&P 500 وأسهم مشهورة خارجه',f:'تضم القائمة شركات S&P 500 مع أسهم مشهورة خارجه. القطاعات حسب تصنيف GICS. الضغط على السهم يفتح صفحته في TradingView.'},
-sa:{n:'السوق السعودي',h:'الأسهم السعودية',tz:'Asia/Riyadh',off:[-3],wk:[5,6],hol:SH,early:[],o:10,c:15,list:SA,sec:SSEC,url:y=>'TADAWUL-'+y,sub:'السوق الرئيسية ونمو وصناديق الريت',f:'القطاعات حسب تصنيف السوق السعودي كما تعرضه أرقام بتاريخ 31 ديسمبر 2026، واختصرنا بعض أسمائها. الضغط على السهم يفتح صفحته في TradingView.'}};
+const M={us:{n:'السوق الأمريكي',h:'الأسهم الأمريكية',tz:'America/New_York',off:[4,5],wk:[0,6],hol:UH,early:UE,o:9.5,c:16,list:US,sec:USEC,url:y=>y,sub:'شركات S&P 500 وأسهم مشهورة خارجه',f:'تضم القائمة شركات S&P 500 مع أسهم مشهورة خارجه. القطاعات حسب تصنيف GICS. اضغط السهم لفتح صفحته في TradingView، واضغط مطوّلًا لنسخ رمزه.'},
+sa:{n:'السوق السعودي',h:'الأسهم السعودية',tz:'Asia/Riyadh',off:[-3],wk:[5,6],hol:SH,early:[],o:10,c:15,list:SA,sec:SSEC,url:y=>'TADAWUL-'+y,sub:'السوق الرئيسية ونمو وصناديق الريت',f:'القطاعات حسب تصنيف السوق السعودي كما تعرضه أرقام بتاريخ 31 ديسمبر 2026، واختصرنا بعض أسمائها. اضغط السهم لفتح صفحته في TradingView، واضغط مطوّلًا لنسخ رمزه.'}};
 const now=()=>new Date(),H=36e5,D=24*H;
 const loc=(m,d)=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:m.tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).forEach(x=>p[x.type]=x.value);return{day:p.year+'-'+p.month+'-'+p.day,h:+p.hour+p.minute/60}};
 const at=(m,day,h)=>{const u=Date.parse(day+'T00:00Z')+h*H;for(const o of m.off){const t=new Date(u+o*H),n=loc(m,t);if(n.day===day&&Math.abs(n.h-h)<.02)return t}return new Date(u+m.off[0]*H)};
@@ -1155,6 +1158,24 @@ function status(){if(tm){$('st').textContent='';return}if(mk){const s=state(M[mk
 $('dots').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){cur=+i;draw();spin()}};
 function fold(v){open=v;$('one').hidden=open;$('dots').style.visibility=open?'hidden':'';$('all').hidden=!open;$('ex').textContent=open?'إخفاء':'عرض الكل';$('ex').setAttribute('aria-expanded',open);spin()}
 $('ex').onclick=()=>fold(!open);
+/* ---- ضغطة مطوّلة على السهم تنسخ رمزه ---- */
+let press=null,skip=false,tt;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+const old=t=>{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok};
+const copied=p=>{if(p.done)return;p.done=true;toast('تم نسخ '+p.sym)};
+const write=async(p,last)=>{try{await navigator.clipboard.writeText(p.sym);copied(p)}catch{if(last&&!p.done){if(old(p.sym))copied(p);else toast('ما قدر المتصفح ينسخ الرمز')}}};
+const drop=()=>{if(!press)return;clearTimeout(press.t);press.a.classList.remove('hold');press=null};
+$('g').addEventListener('pointerdown',e=>{drop();skip=false;const a=e.target.closest('a');if(!a||e.button)return;
+ const p=press={a,sym:a.dataset.y,x:e.clientX,y:e.clientY};
+ p.t=setTimeout(()=>{p.long=skip=true;a.classList.add('hold');navigator.vibrate?.(25);write(p)},450)});
+addEventListener('pointermove',e=>{if(press&&!press.long&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)drop()});
+addEventListener('pointercancel',()=>{if(press&&!press.long)drop()});
+// بعض الجوالات ما تسمح بالنسخ إلا عند رفع الإصبع
+const lift=()=>{const p=press;if(p?.long&&!p.done)write(p,true);drop()};
+addEventListener('touchend',lift);addEventListener('touchcancel',drop);addEventListener('mouseup',lift);
+$('g').addEventListener('contextmenu',e=>{if(press||skip)e.preventDefault()});
+$('g').addEventListener('dragstart',e=>e.preventDefault());
+$('g').addEventListener('click',e=>{if(skip){e.preventDefault();skip=false}},true);
 /* ---- التوقيت العالمي: اسم، منطقة، فترات التداول المحلية، أيام العطلة ---- */
 const SS=[0,6],CITY={makkah:['مكة المكرمة','Asia/Riyadh',[[10,15]],[5,6],'السوق السعودي'],london:['لندن','Europe/London',[[8,16.5]],SS,'بورصة لندن'],ny:['نيويورك','America/New_York',[[9.5,16]],SS,'السوق الأمريكي'],tokyo:['طوكيو','Asia/Tokyo',[[9,11.5],[12.5,15.5]],SS,'بورصة طوكيو'],hk:['هونغ كونغ','Asia/Hong_Kong',[[9.5,12],[13,16]],SS,'بورصة هونغ كونغ'],shanghai:['شنغهاي','Asia/Shanghai',[[9.5,11.5],[13,15]],SS,'بورصة شنغهاي'],dubai:['دبي','Asia/Dubai',[[10,15]],SS,'سوق دبي'],frankfurt:['فرانكفورت','Europe/Berlin',[[9,17.5]],SS,'بورصة فرانكفورت'],paris:['باريس','Europe/Paris',[[9,17.5]],SS,'بورصة باريس'],mumbai:['مومباي','Asia/Kolkata',[[9.25,15.5]],SS,'بورصة الهند'],singapore:['سنغافورة','Asia/Singapore'],seoul:['سيول','Asia/Seoul'],sydney:['سيدني','Australia/Sydney',[[10,16]],SS,'بورصة أستراليا'],istanbul:['إسطنبول','Europe/Istanbul'],cairo:['القاهرة','Africa/Cairo'],moscow:['موسكو','Europe/Moscow'],kl:['كوالالمبور','Asia/Kuala_Lumpur'],jakarta:['جاكرتا','Asia/Jakarta'],la:['لوس أنجلوس','America/Los_Angeles'],toronto:['تورونتو','America/Toronto']};
 const PAL=['#0d7a53','#b3325a','#2b62c9','#b94d12','#7a4bb5','#0b7787','#806010','#56616f'];
@@ -1250,7 +1271,7 @@ function show(){const on=mk?[mk]:['us','sa'],q=norm($('q').value.trim()),w=q.spl
    else if(n.length)sg=`<b>هل تقصد؟</b><div>${n.map(s=>`<button data-y="${s[0]}"><strong>${s[0]}</strong>${esc(s[1])}</button>`).join('')}</div>`}}
  if($('sg').innerHTML!==sg)$('sg').innerHTML=sg;
  const sym=y=>{const i=q?low(y).indexOf(q):-1;return i<0?y:y.slice(0,i)+'<mark>'+y.slice(i,i+q.length)+'</mark>'+y.slice(i+q.length)};
- $('g').innerHTML=r.map(([,[y,n,e,k],m])=>`<li><a href="https://www.tradingview.com/symbols/${m.url(y)}/" target="_blank" rel="noopener"><i class="av" aria-hidden="true">${/^\d/.test(y)?n.replace(/^(ال|مصرف |بنك |شركة |أسمنت )+/,'')[0]:y[0]}</i><span class="nm">${esc(n)}</span><span class="sy">${sym(y)}</span><span class="se" style="--c:light-dark(${COL[m.sec[k][1]]})">${m.sec[k][0]}</span></a></li>`).join('')||(sg||!q?'':'<li class="none">لا يوجد سهم قريب من هذا البحث.</li>')}
+ $('g').innerHTML=r.map(([,[y,n,e,k],m])=>`<li><a data-y="${y}" href="https://www.tradingview.com/symbols/${m.url(y)}/" target="_blank" rel="noopener"><i class="av" aria-hidden="true">${/^\d/.test(y)?n.replace(/^(ال|مصرف |بنك |شركة |أسمنت )+/,'')[0]:y[0]}</i><span class="nm">${esc(n)}</span><span class="sy">${sym(y)}</span><span class="se" style="--c:light-dark(${COL[m.sec[k][1]]})">${m.sec[k][0]}</span></a></li>`).join('')||(sg||!q?'':'<li class="none">لا يوجد سهم قريب من هذا البحث.</li>')}
 const TI={us:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',sa:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>'};
 const tabs=()=>{$('tab').innerHTML=`<a href="#" class="th" aria-current="${!mk&&!tm?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>الرئيسية</a>`+[['us','الأمريكي'],['sa','السعودي'],['time','التوقيت']].map(([k,n])=>`<a href="#${k}" aria-current="${k===(tm?'time':mk)?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg>${n}</a>`).join('')};
 function front(){const d=now(),L=['makkah','ny','london','tokyo','hk'].map((k,i)=>info(k,i,d)),go={makkah:['#sa','السوق السعودي','396 سهمًا وصندوقًا'],ny:['#us','السوق الأمريكي','555 سهمًا']};
