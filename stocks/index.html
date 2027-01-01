@@ -1162,16 +1162,15 @@ $('ex').onclick=()=>fold(!open);
 let press=null,skip=false,tt;
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
 const old=t=>{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok};
-const copied=p=>{if(p.done)return;p.done=true;toast('تم نسخ '+p.sym)};
-const write=async(p,last)=>{try{await navigator.clipboard.writeText(p.sym);copied(p)}catch{if(last&&!p.done){if(old(p.sym))copied(p);else toast('ما قدر المتصفح ينسخ الرمز')}}};
+// النسخ عند رفع الإصبع وبالطريقة القديمة أولاً، لأن متصفح سامسونج يطلب إذن الحافظة إذا نسخنا والإصبع على الشاشة
+const write=async p=>{let ok=old(p.sym);if(!ok)try{await navigator.clipboard.writeText(p.sym);ok=true}catch{}toast(ok?'تم نسخ '+p.sym:'ما قدر المتصفح ينسخ الرمز')};
 const drop=()=>{if(!press)return;clearTimeout(press.t);press.a.classList.remove('hold');press=null};
 $('g').addEventListener('pointerdown',e=>{drop();skip=false;const a=e.target.closest('a');if(!a||e.button)return;
  const p=press={a,sym:a.dataset.y,x:e.clientX,y:e.clientY};
- p.t=setTimeout(()=>{p.long=skip=true;a.classList.add('hold');navigator.vibrate?.(25);write(p)},450)});
+ p.t=setTimeout(()=>{p.long=skip=true;a.classList.add('hold');navigator.vibrate?.(25);toast('ارفع إصبعك لنسخ '+p.sym)},450)});
 addEventListener('pointermove',e=>{if(press&&!press.long&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)drop()});
 addEventListener('pointercancel',()=>{if(press&&!press.long)drop()});
-// بعض الجوالات ما تسمح بالنسخ إلا عند رفع الإصبع
-const lift=()=>{const p=press;if(p?.long&&!p.done)write(p,true);drop()};
+const lift=()=>{const p=press;drop();if(p?.long)write(p)};
 addEventListener('touchend',lift);addEventListener('touchcancel',drop);addEventListener('mouseup',lift);
 $('g').addEventListener('contextmenu',e=>{if(press||skip)e.preventDefault()});
 $('g').addEventListener('dragstart',e=>e.preventDefault());
