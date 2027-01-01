@@ -76,6 +76,14 @@
   "sw": true
  },
  {
+  "name": "دليل الأسهم",
+  "path": "stocks/",
+  "icon": "stocks/icon-512.png",
+  "section": "مهام",
+  "desc": "الأسهم السعودية والأمريكية بالرمز والقطاع",
+  "sw": true
+ },
+ {
   "name": "جدول الضرب",
   "path": "multiplication/",
   "icon": "multiplication/icon-512.png",
