@@ -1,15 +1,15 @@
 {
  "id": "./",
- "name": "عدّاد المواعيد",
- "short_name": "عدّاد المواعيد",
- "description": "عد تنازلي للمناسبات والرواتب والمباريات، مع مواقيت الصلاة وأدوات التاريخ",
+ "name": "كم باقي",
+ "short_name": "كم باقي",
+ "description": "كم باقي على المناسبات والرواتب، مع مواقيت الصلاة والرياضة وأدوات التاريخ",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f6f7f9",
- "theme_color": "#f6f7f9",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",
