@@ -39,7 +39,7 @@ body.us{--field:var(--us)}body.sa{--field:var(--sa)}[hidden]{display:none!import
 .dots button::before{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:9px;background:var(--mut);opacity:.4}
 .dots [aria-current=true]::before{width:20px;background:currentColor;opacity:1}
 #ex{border:0;background:none;min-height:40px;padding:0 8px;font-weight:600;font-size:14px;cursor:pointer}
-h1{font-size:clamp(30px,7vw,46px);line-height:1.15;margin:6px 0 4px;font-weight:700}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.15;margin:6px 0 10px;font-weight:700}
 .st{margin:0 0 16px;color:#e6eefc}.st:empty{display:none}
 h1:focus{outline:0}#q{width:100%;max-width:560px;height:52px;border:0;border-radius:14px;padding:0 16px;font-size:17px;background:var(--card);color:var(--ink);display:block}
 </style>
@@ -62,7 +62,7 @@ body.find :is(#nav,#seg,#chips){display:none}body.find #market{min-height:100vh;
 #nav .w{display:flex;justify-content:space-between;gap:10px;padding-block:8px}
 #nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:#ffffff24;text-decoration:none;font-weight:600;font-size:15px}
 #nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#home{padding-block:20px}
+#home{padding-block:18px 20px}.ch{margin:0 0 12px;font-size:20px;line-height:1.4}
 .mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mk a{color:#fff;text-decoration:none;border-radius:22px;padding:18px 16px;min-height:230px;display:flex;flex-direction:column}
 .mk h2{margin:0;font-size:clamp(22px,6vw,32px);line-height:1.25}.mk p{margin:6px 0 0;font-size:15px}
@@ -71,7 +71,7 @@ body.find :is(#nav,#seg,#chips){display:none}body.find #market{min-height:100vh;
 .mk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <nav id="nav" hidden aria-label="التنقل بين الأسواق"><div class="w"><a href="#" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>الرئيسية</a><a id="other"></a></div></nav>
-<section class="w" id="home"><div class="mk" id="mk"></div></section>
+<section class="w" id="home"><h2 class="ch">اختر السوق</h2><div class="mk" id="mk"></div></section>
 <style>
 .chips{display:flex;gap:8px;overflow-x:auto;padding-block:16px 12px;scrollbar-width:thin}
 .chips button{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:15px}
@@ -1090,7 +1090,7 @@ function state(m){const {day,h}=loc(m,now());
  const o=at(m,trades(m,day)&&h<m.o?day:next(m,day),m.o);return{on:0,t:`يفتح ${clean(fmt(o,{weekday:'long',day:'numeric',month:'long'}))} الساعة ${hr(o)}`}}
 const CH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 function status(){if(mk){const s=state(M[mk]);$('st').textContent=`السوق ${s.on?'مفتوح':'مغلق'} الآن، و${s.t} بتوقيت الرياض`}
- else{$('st').textContent='اختر السوق';$('mk').innerHTML=['us','sa'].map(k=>{const m=M[k],s=state(m);return`<a href="#${k}" style="background:var(--${k})"><h2>${m.n}</h2><p><strong>${s.on?'مفتوح الآن':'مغلق الآن'}</strong></p><p>${s.t}</p><span class="big">${m.list.length}</span><p>${k==='sa'?'سهم وصندوق ريت':'سهم'}</p><span class="go">افتح القائمة${CH}</span></a>`}).join('')}}
+ else{$('st').textContent='';$('mk').innerHTML=['us','sa'].map(k=>{const m=M[k],s=state(m);return`<a href="#${k}" style="background:var(--${k})"><h2>${m.n}</h2><p><strong>${s.on?'مفتوح الآن':'مغلق الآن'}</strong></p><p>${s.t}</p><span class="big">${m.list.length}</span><p>${k==='sa'?'سهم وصندوق ريت':'سهم'}</p><span class="go">افتح القائمة${CH}</span></a>`}).join('')}}
 $('dots').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){cur=+i;draw();spin()}};
 function fold(v){open=v;$('one').hidden=open;$('dots').style.visibility=open?'hidden':'';$('all').hidden=!open;$('ex').textContent=open?'إخفاء':'عرض الكل';$('ex').setAttribute('aria-expanded',open);spin()}
 $('ex').onclick=()=>fold(!open);
