@@ -146,7 +146,8 @@ header{position:relative;padding-top:max(30px,calc(env(safe-area-inset-top) + 14
 /* ===== القسم المقفول ===== */
 .lk{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 16px;border:0;border-radius:18px;text-align:start;font-size:16px;font-weight:600;line-height:1.4;background:#ffffff2b;color:inherit}.lk svg,.rl svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.lk span{flex:1}.lk i{font-style:normal;padding:9px 18px;border-radius:99px;background:#fff;color:#1d1740}
 [data-th=store] .lk{background:#eef1f6;margin-top:10px}[data-th=store] .lk i{background:#1557ff;color:#fff}[data-th=sadu] .lk{max-width:480px;margin:auto;background:#a3122f;color:#fff}[data-th=files] .lk i{color:var(--c);background:var(--x)}
-.rl{display:inline-grid;place-items:center;width:44px;height:44px;margin:-12px 4px -12px 0;border:0;background:none;color:inherit;vertical-align:middle}.rl svg{width:22px;height:22px}body.pick main{padding-bottom:120px}
+.rl{display:inline-grid;place-items:center;width:44px;height:44px;margin:-12px 4px -12px 0;border:0;background:none;color:inherit;vertical-align:middle}.rl svg{width:22px;height:22px}.sh{cursor:pointer}body.pick .sh{opacity:.35}.uw{position:relative;min-width:0}.ul{position:absolute;top:-16px;left:calc(50% - 60px);width:48px;height:48px;border:0;background:none;padding:0;display:grid;place-items:center}.ul i{width:28px;height:28px;border-radius:50%;background:#fff;color:#1d1740;display:grid;place-items:center;box-shadow:0 2px 6px #0005}.ul svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}[data-th=store] .ul{left:auto;right:36px;top:-4px}[data-th=sadu] .uw{width:min(106px,31%)}[data-th=sadu] .uw .a{width:auto}
+body.pick main{padding-bottom:120px}
 #pk{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));z-index:20;max-width:540px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:20px;background:#fff;color:#1d1740;box-shadow:0 0 0 1px #0000001a,0 14px 34px -10px #000a;font-family:Plex,system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.4;--fo:#1557ff}
 #pk span{flex:1;min-width:0}#pk button{min-height:46px;border:0;border-radius:14px;padding:0 16px;font-weight:700;background:#e9ebf3;color:#1d1740;flex:none}#pk #ps{background:#1557ff;color:#fff}#pk #ps:disabled{background:#e9ebf3;color:#6b6f80;cursor:default}
 </style>
@@ -187,18 +188,23 @@ const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g
 let sharing=false,sel=new Set,list=[],only='',shown='',page='';
 // القسم المقفول: لا تظهر تطبيقاته في الصفحة ولا البحث ولا المشاركة قبل الرقم
 const LK=window.HUB_LOCK,shut=s=>!!LK&&LK.has(s)&&LK.locked();
+// التطبيق المقفول لحاله: أيقونته فقط، بلا اسم ولا رابط، ولا يظهر في البحث ولا المشاركة
+const veil=x=>!!LK&&LK.app(x.path)&&LK.locked();
 // كل كلمة مكتوبة لازم توجد في الاسم أو الوصف أو القسم
 const hit=(x,q)=>{const t=norm(x.name+' '+(x.desc||DESC[x.path]||'')+' '+sec(x));return norm(q).split(/\s+/).every(w=>t.includes(w))};
 function draw(){
   const q=$('q').value,has=!!norm(q),cat=th==='store'?only:'',free=!has&&!cat,names=[...new Set([...SECTIONS,...list.map(sec)])];
   const box=$('g');box.textContent='';
-  const groups=names.map(s=>[s,shut(s)?[]:list.filter(x=>sec(x)===s&&hit(x,q))]).filter(([s,m])=>(!cat||s===cat)&&(m.length||free||cat&&!has&&shut(s)));
+  const groups=names.map(s=>[s,shut(s)?[]:list.filter(x=>sec(x)===s&&hit(x,q)&&!(has&&veil(x)))]).filter(([s,m])=>(!cat||s===cat)&&(m.length||free||cat&&!has&&shut(s)));
   // زجاج الفجر: قسم فيه تطبيق واحد يجلس بجانب قسم فيه اثنان
   let pairs=free?Math.min(groups.filter(g=>g[1].length===1).length,groups.filter(g=>g[1].length===2).length):0,one=pairs,two=pairs;
   for(const [s,m] of groups){
     const b=el('section'),r=el('div','gd'),n=m.length;
     b.className=n===1&&one-->0?'half1':n===2&&two-->0?'half2':n===4?'n4 wide':'wide';
-    for(const x of m){const a=el('a','a'),i=new Image,t=el('span','t');a.href=url(x.path);i.src=url(x.icon);i.alt='';t.append(el('b','',x.name));const d=x.desc||DESC[x.path];if(d)t.append(el('span','d',d));a.append(i,t,el('i','op','افتح'));a.dataset.p=x.path;r.append(a)}
+    for(const x of m){if(veil(x)){const a=el('a','a sh'),i=new Image;i.src=url(x.icon);i.alt='';a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','تطبيق مقفول');a.append(i,el('span','t'),el('i','op','افتح'));
+      const go=()=>{if(!sharing)LK.open('التطبيق مقفول',()=>{location.href=url(x.path)},()=>a.focus(),true)};a.onclick=go;a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};r.append(a);continue}
+      const a=el('a','a'),i=new Image,t=el('span','t');a.href=url(x.path);i.src=url(x.icon);i.alt='';t.append(el('b','',x.name));const d=x.desc||DESC[x.path];if(d)t.append(el('span','d',d));a.append(i,t,el('i','op','افتح'));a.dataset.p=x.path;
+      if(LK?.app(x.path)&&!sharing){const c=el('button','ul');c.type='button';c.title='اقفل التطبيق';c.setAttribute('aria-label','اقفل '+x.name);c.innerHTML='<i>'+LK.icon+'</i>';c.onclick=()=>{LK.close();draw()};const w=el('div','uw');w.append(a,c);r.append(w)}else r.append(a)}
     const h=el('h2','',s);let o=n?r:el('p','none','قريباً');
     if(shut(s)){o=el('button','lk');o.type='button';o.innerHTML=LK.icon;o.append(el('span','','القسم مقفول'),el('i','','افتح'));o.onclick=()=>LK.open('قسم «'+s+'» مقفول',()=>{sharing=false;sel.clear();draw()})}
     else if(LK?.has(s)){const c=el('button','rl');c.type='button';c.title='اقفل القسم';c.setAttribute('aria-label','اقفل قسم '+s);c.innerHTML=LK.icon;c.onclick=()=>{LK.close();picking(false)};h.append(c)}
@@ -213,7 +219,7 @@ function draw(){
 // المشاركة: لا يُحدَّد شيء تلقائياً. يلمس الزائر ما يريد ثم يضغط «مشاركة»
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 function marks(){
-  for(const a of $('g').querySelectorAll('.a')){let c=a.querySelector('.ck');const on=sharing&&sel.has(a.dataset.p);a.classList.toggle('on',on);
+  for(const a of $('g').querySelectorAll('.a:not(.sh)')){let c=a.querySelector('.ck');const on=sharing&&sel.has(a.dataset.p);a.classList.toggle('on',on);
     if(!sharing){c?.remove();a.removeAttribute('role');a.removeAttribute('aria-checked');continue}
     a.setAttribute('role','checkbox');a.setAttribute('aria-checked',String(on));if(!c){c=el('span','ck');c.innerHTML=TICK;a.append(c)}
     const i=a.querySelector('img');c.style.left=i.offsetLeft-8+'px';c.style.top=i.offsetTop-8+'px'}
@@ -222,7 +228,7 @@ function marks(){
 const picking=v=>{sharing=v;sel.clear();draw()};
 $('shr').onclick=()=>picking(!sharing);$('px').onclick=()=>picking(false);addEventListener('resize',()=>sharing&&marks());
 addEventListener('keydown',e=>{if(!sharing||$('dlg').open)return;if(e.key==='Escape')picking(false);else if(e.key===' '&&e.target.matches?.('.a')){e.preventDefault();e.target.click()}});
-$('g').addEventListener('click',e=>{const a=e.target.closest('.a');if(!sharing||!a)return;e.preventDefault();const p=a.dataset.p;sel.has(p)?sel.delete(p):sel.add(p);marks()});
+$('g').addEventListener('click',e=>{const a=e.target.closest('.a');if(!sharing||!a||!a.dataset.p)return;e.preventDefault();const p=a.dataset.p;sel.has(p)?sel.delete(p):sel.add(p);marks()});
 $('ps').onclick=async()=>{const L=list.filter(x=>sel.has(x.path)).map(x=>[x.name,new URL(url(x.path),location.origin).href]);if(!L.length)return;
   const text=L.map(x=>x.join('\n')).join('\n\n'),d=L.length===1?{title:L[0][0],text:L[0][0],url:L[0][1]}:{title:'تطبيقات الحبي',text};
   if(navigator.share)try{await navigator.share(d);picking(false);return}catch(e){if(e.name==='AbortError')return}

@@ -3,6 +3,8 @@
 // ومع data-hub-only تظهر فقط لمن دخل التطبيق من صفحة «تطبيقات الحبي»
 (()=>{
 if(window.top!==window)return;
+// احتياط: إذا حذف تحديثٌ سطر القفل من صفحة تطبيق مقفول، يُحمَّل من هنا
+if(['/stocks/'].some(p=>location.pathname.startsWith(p))&&!window.HUB_LOCK)document.write('<script src="/lock.js"><\/script>');
 const hub=location.pathname==='/',ss={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}}};
 if(hub)ss.set('nav-hub','1');
 const fromHub=!!ss.get('nav-hub'),only=document.currentScript?.hasAttribute('data-hub-only');
